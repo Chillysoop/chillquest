@@ -1,0 +1,187 @@
+/* The ferry is a conversation in the world. Leave time and settings available. */
+#bank button.bookKey {display:grid;place-items:center;color:#efd59d}
+#bank button.bookKey svg{position:static;width:23px;height:23px}
+#bank .bookKey + button {border:0;padding:0}
+#bank button:hover {color:#fff3c8}
+body.byFerry {grid-template-rows:clamp(48px,7.6vh,68px) minmax(0,1fr) 0}
+.byFerry footer,.byFerry #overlay>:not(#status,.fieldSidebar),.byFerry .fieldSidebar>:not(.playback) {display:none}
+.byFerry:not(:has(#pause[aria-label=Resume])) header nav,.byFerry:not(:has(#pause[aria-label=Resume])) #bank>div {visibility:hidden}
+.byFerry:not(:has(#pause[aria-label=Resume])) header:after{content:'◆   THE LOST LETTER   ◆';font:900 12px Nunito;letter-spacing:2.6px;white-space:pre;position:absolute;left:50%;transform:translateX(-50%);color:#f5d29a;pointer-events:none}
+.byFerry #overlay{background:linear-gradient(#14132431,transparent 20% 60%,#1713236b),radial-gradient(ellipse,#13112200 54%,#15102152)}
+.byFerry #status:has(.hearthCaption){bottom:6%;width:min(460px,92vw)}
+.byFerry .hearthCaption{width:100%;padding:17px 22px;background:linear-gradient(130deg,#242337ee,#1b1729ed);border:1px solid #ccaa77;box-shadow:0 4px 22px #130d2166}
+.byFerry .hearthCaption b{font-size:30px}
+.byFerry #status.waiting:has(.firstLight){width:min(440px,calc(100vw - 30px));bottom:5%}
+.byFerry #status.waiting .firstLight{background:linear-gradient(145deg,#393143fa,#1d1b2afc 76%);text-align:left;padding:20px 23px 22px;max-height:78vh}
+.letterHeading,.levelMedal,.levelOptions{display:flex;align-items:center;gap:14px}
+.letterHeading svg{filter:drop-shadow(0 4px #1714238c)}
+#status .letterHeading .eyebrow{color:#e8bc83;letter-spacing:1.5px;margin:0;font-size:11px}
+#status .letterHeading h3,#status .levelMedal h3{font:normal 36px/.98 var(--cap);margin:0;color:#fff0b7}
+#status .firstLight p{color:#fbf5eb;font:700 16px/1.47 Nunito;margin:14px 0 17px}
+#status .firstLight .replies{gap:8px;margin:0}
+#status .firstLight .replies .btn,.hearthTalk .replies .btn{display:flex;justify-content:flex-start;gap:4px;min-height:42px;background:#3b364e;border:1px solid #736376;box-shadow:0 2px #140f21}
+#status .firstLight .replies .btn:hover,.hearthTalk .replies .btn:hover{background:#47374c;border-color:#ddb068}
+#status .firstLight .replies .btn:before,.hearthTalk .replies .btn:before {font:normal 25px/.8 var(--cap)}
+#status .roadcard:not(.firstLight) p{line-height:1.45}
+#status.waiting .levelReview{max-width:412px;margin:auto;padding:16px 20px 20px}
+.levelMedal{justify-content:center;text-align:left;margin-bottom:12px}
+.levelMedal>:first-child{width:64px;height:64px;object-fit:cover;border-radius:8px}
+#status .levelMedal p{margin:3px 0 0;font-size:15px}
+#status .levelOptions{justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+#status .levelOptions .levelLinks{margin:0;gap:8px;justify-content:center}
+#status .levelOptions .levelLinks:empty,.skillfoot:empty{display:none}
+#status .levelOptions .btn{min-height:42px;padding:8px 13px;white-space:normal;line-height:1.2}
+#status .levelReview .levelRing{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;color:#97e1cc;font-size:14px;background:#15172799;border:1px solid #5e526c;border-radius:6px;white-space:normal}
+#status .levelRing:hover{border-color:#96dbce}
+#status .levelRing .ico{width:25px;height:25px}
+#tour .tipLink{color:#fdd68c;font-weight:900;padding:4px 0}
+#tour .tipLink:after{content:' ›'}
+#tour .endHints{font-size:12px;color:#bcb5cd}
+#tour .tipLink:hover,#tour .endHints:hover{color:#fff}
+#tour:has(.tipLink)>div{gap:10px}
+#tour:has(.tipLink) p {margin:4px 0;line-height:1.4}
+/* Skill inspection, then the choice to learn, then optional details. */
+.talents .skilltabs .tile{padding:7px 4px;min-height:74px}
+.talents .skilltabs .tile.chosen{background:linear-gradient(#52404a,#332c3d);border-color:#f1c26e}
+.talents .skillFocus{--glow:#bc99fc;display:flex;gap:16px;align-items:center;min-height:105px;margin-top:16px;padding:17px 20px;background:radial-gradient(ellipse 105px 100px at 46px center,color-mix(in srgb,var(--glow) 19%,transparent),transparent),#1b192a;border:1px solid #605068;border-radius:8px}
+.talents .skillTone0{--glow:#fdd485}
+.talents .skillTone1{--glow:#98dfda}
+.talents .skillTone2{--glow:#f69061}
+.talents .skillTone3{--glow:#a8bafd}
+.talents .skillTone4{--glow:#e9aafc}
+.skillFocus>.ico{height:54px;width:54px}
+#panel .skillFocus h3{font:normal 32px/1 var(--cap);margin:4px 0;color:#fff1c4}
+.skillFocus small,.skillFocus p{font:800 13px/1.35 Nunito;color:var(--glow)}
+#panel .skillFocus p{font:700 15px/1.42 Nunito;color:#eeeaf3;margin:0}
+.learnAction{margin-left:auto;text-align:center;flex-shrink:0}
+.learnAction small{display:block;color:#e0d7e7;margin-top:6px}
+#panel .skillfoot{margin:5px 0 10px;background:none;justify-content:flex-end}
+#panel .skillfoot span{margin-right:auto}
+#panel .skillfoot:empty {display:none}
+.talentPeek,.guideTopic{margin:12px 0;border:1px solid #54485f;background:#1c1a2b;border-radius:6px}
+.talentPeek>summary,.guideTopic>summary{display:list-item;cursor:pointer;padding:12px 16px;color:#f0d297;font:800 15px/1.4 Nunito}
+.talentPeek>summary:hover,.guideTopic>summary:hover{color:#fff3b0;background:#3a3148}
+.talentPeek[open]>.limbs{margin:6px 12px 14px}
+#panel .masteryInfo{margin-top:14px;padding:12px 15px}
+#panel .masteryInfo>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+#panel .masteryInfo span{color:#bab0c8;font-size:13px}
+.guideTopic>div{padding:0 16px 14px;line-height:1.5}
+.guideTopic p{margin:5px 0 9px}
+.guideTopic p:last-child{margin-bottom:0}
+@media(max-width:970px){
+ #bank button.bookKey svg{width:19px;height:19px}
+ #bank button.bookKey{padding-left:9px}
+ .talents .skillFocus{padding:13px;gap:12px}
+ .talents .skillFocus>.ico{width:42px;height:42px}
+ #status .levelOptions .btn{padding:8px 9px}
+}
+@media(max-width:690px){
+ body.byFerry:not(:has(#pause[aria-label=Resume])) header:after{display:none}
+ #bank button.bookKey {padding-left:4px;border:none}
+ #status .firstLight p{font-size:14px;margin:8px 0 12px}
+ .byFerry #status.waiting .firstLight{padding:14px 16px}
+ .talents .skillFocus{display:grid;grid-template-columns:auto 1fr}
+ .skillFocus .learnAction{grid-column:1/-1;margin:auto}
+ #panel .skillFocus p{font-size:14px}
+ #panel .skillFocus h3{font-size:26px}
+ .talents .skilltabs .tile{min-height:59px}
+}
+@media(max-height:540px){
+ .byFerry #status.waiting:has(.firstLight){bottom:3%}
+ .byFerry #status.waiting .firstLight{padding:10px 13px;max-height:79vh}
+ #status .firstLight p{margin:6px 0 9px;font-size:14px}
+ #status .firstLight .replies .btn{min-height:32px;padding-block:5px}
+ .letterHeading svg{height:32px;width:36px}
+}
+
+
+.byFerry #overlay .fieldSidebar :is(#auto,#combat){display:none}
+#panel.settings .idlePrefs>.options{display:block;padding:4px 14px 12px}
+#panel.settings .idlePrefs .options>.councilPlan{gap:5px}
+#panel .guideLinks{justify-content:space-between;margin:0 0 15px}
+@media(min-width:900px) {
+ #panel.bag .packSide>.gridpack {grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+#panel.bag .quickCompare{background:#161622;border-radius:6px;padding:8px 11px;margin:8px 0 12px}
+#panel.bag .quickCompare .compare{padding:0;margin:0 0 5px;border:0}
+#panel.bag .quickCompare .diff{margin:5px 0 0}
+#panel.bag .quickCompare .ringHand{margin:2px 0 9px}
+#panel.bag .quickCompare .ringHand .mini{min-width:84px}
+#panel.bag .quickCompare .ringHand .mini.goldbtn{color:#30222a}
+#panel.bag .quickCompare .diff b{white-space:normal}
+#panel .skillfoot:has([data-act=continueJourney]){align-items:center}
+
+/* The book and gear share the last column on narrow screens. */
+@media(max-width:610px){
+ #bank{display:grid;grid-template-columns:auto 25px;grid-template-rows:1fr 1fr;column-gap:3px;row-gap:0}
+ #bank button.bookKey,#bank .bookKey+button{grid-column:2;padding:0;width:25px;height:24px;border:0;display:grid;place-items:center}
+ #bank button.bookKey{grid-row:1}
+ #bank .bookKey+button{grid-row:2}
+ #bank>div:nth-child(2){grid-row:2;grid-column:1}
+ #bank button.bookKey svg,#bank .bookKey+button svg{width:16px;height:16px;position:static}
+ #journal{max-width:46vw;overflow:hidden}
+ #journal>div{max-width:100%;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding-inline:6px}
+ #journal>div>.ico{margin-right:5px}
+ #overlay:has(#boss[data-encounter]:not([hidden])) #spend{display:none}
+}
+@media(max-width:610px) and (min-height:521px){
+ #overlay:has(#boss[data-encounter]:not([hidden])) .fieldSidebar>.playback{margin-bottom:148px}
+ #overlay:has(#boss[data-encounter]:not([hidden])) .zone{top:74px}
+ #overlay #boss[data-encounter]:not([hidden]){top:106px}
+}
+@media(max-width:720px) and (min-width:611px) and (min-height:521px){
+ #overlay #boss[data-encounter]:not([hidden]){max-width:calc(100% - 390px)}
+}
+@media(max-height:520px){
+ #overlay #boss[data-encounter]:not([hidden]){max-width:calc(100% - 348px)}
+}
+#overlay:has(#tour:not([hidden])) #journal>div:not(:last-child){display:none}
+#tour .tipLink{padding-inline:8px}
+#panel .quickCompare .ringHand .mini{flex-grow:1}
+#panel .quickCompare .ringHand .mini.goldbtn:after{content:' ✓'}
+
+/* The opening keeps combat controls, health and playback within reach. */
+.onApproach #overlay :is(#minimap,#roam,#spend,#loose,#journal,#notice,#auto,#cancelPin,#tour),
+.onApproach:not(.stanceLesson) footer .tactics,.onApproach footer :is(.potions,.sep),.startingOut #skillRow button:not(:first-child){display:none!important}
+.onApproach:not(:has(#pause[aria-label=Resume])) header nav,
+.onApproach:not(:has(#pause[aria-label=Resume])) #bank>div{visibility:hidden}
+.onApproach #overlay .fieldSidebar{justify-content:flex-start}
+.onApproach #overlay .sideGap{display:none}
+.onApproach #overlay #status:has(.approachCard){bottom:5%;width:min(410px,calc(100% - 30px));max-width:none;pointer-events:none}
+#status .approachCard{display:flex;align-items:center;gap:13px;text-align:left;padding:13px 16px;background:linear-gradient(115deg,#302e45f5,#1c1b2df5);border:1px solid #d4aa66;border-radius:12px;box-shadow:0 5px 20px #1613284d;color:#f4eddf}
+#status .approachCard>div{display:grid;gap:3px;min-width:0}
+#status .approachCard strong{font:normal 26px/1 var(--cap);color:#ffda91}
+#status .approachCard span{font:700 14px/1.35 Nunito;white-space:normal}
+#status .approachCard .ico{width:32px;height:32px;flex:none}
+#status .approachCard button{padding:10px 14px;min-height:42px;pointer-events:auto;flex:none}
+@media(max-width:640px),(max-height:500px){
+ #status .approachCard{padding:10px 12px;gap:8px}
+ #status .approachCard strong{font-size:22px}
+ #status .approachCard .ico{display:none}
+ #status .approachCard span{font-size:13px}
+}
+
+body.onApproach footer{display:flex;justify-content:center;align-items:center}
+body.onApproach .skills .controls{justify-content:center}
+body.onApproach:not(:has(#pause[aria-label=Resume])) header nav{display:none}
+body.onApproach:not(:has(#pause[aria-label=Resume])) #logo{display:flex;align-items:center;gap:7px}
+body.onApproach:not(:has(#pause[aria-label=Resume])) #logo span{display:inline;font-size:clamp(24px,5vw,40px)}
+body.onApproach:not(:has(#pause[aria-label=Resume])) #bank {display:flex;margin-left:auto;align-items:center;gap:8px}
+body.onApproach:not(:has(#pause[aria-label=Resume])) #bank>div{display:none}
+@media(max-width:540px){
+ .onApproach .zone #location{display:none}
+ .onApproach #overlay #combat{font-size:12px}
+}
+
+#status .levelReview p.levelLesson{font:700 14px/1.4 Nunito;color:#e3dfed;margin:6px 0 10px}
+
+.onApproach.stanceLesson footer{gap:clamp(8px,4vw,32px)}
+.onApproach #status .roadLoot{padding:20px 16px 14px;max-width:420px}
+.onApproach #status .roadLoot p{font:700 15px/1.4 Nunito;margin:8px 0 14px;white-space:normal}
+.onApproach #status .roadLoot .actions{display:flex;gap:10px}
+.onApproach #status .roadLoot .btn{flex:1;min-height:42px}
+.onApproach #status .roadLoot h3{padding-top:6px}
+@media(max-width:600px){
+  .onApproach.stanceLesson footer .tactics{display:flex;flex-direction:column;align-items:center}
+  .onApproach.stanceLesson footer{flex-wrap:wrap;align-content:center;gap:6px}
+}

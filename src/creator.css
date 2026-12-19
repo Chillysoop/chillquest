@@ -1,0 +1,711 @@
+/* New game — the moon court */
+.profile .vitals,
+.profile .name {
+  min-width: 0;
+}
+#heroName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile .name small {
+  flex-shrink: 0;
+}
+#opening { --moonCourt: url('@lineupScene'); }
+#opening:is([data-page='classes'], [data-page='look']) {
+  background: #11121b var(--moonCourt) center center/cover no-repeat;
+}
+#opening:is([data-page='classes'], [data-page='look']) > canvas {
+  object-position: center center;
+}
+#opening[data-page='classes'] .dusk {
+  background:
+    linear-gradient(180deg, #080d19de, #11142365 23%, #0c112158 44%, #0c0d1654 70%, #090c15ed 100%),
+    radial-gradient(ellipse at 50% 45%, transparent 40%, #100c19a6);
+}
+#opening[data-page='look'] .dusk {
+  background: linear-gradient(110deg, #0b0d1bad 0%, #1717319c 52%, #11111bee 85%);
+}
+#opening:is([data-page='classes'], [data-page='look']) .entryWrap {
+  padding: 0 4vw;
+}
+#opening .avatarStage canvas {
+  pointer-events: none;
+  image-rendering: auto;
+  object-fit: fill;
+}
+.chapterEnding {
+  width: min(100%, 74dvh);
+  margin: 0 auto 16px;
+  aspect-ratio: 3.55;
+  background: url('@chapterEndings') center top/100% 201% no-repeat;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px #e4bb69;
+}
+.chapterEnding.marches {
+  background-position: center bottom;
+}
+@media (min-width: 621px) {
+  .selection .roster {
+    transform: translateY(5dvh);
+  }
+}
+.stageHeading {
+  position: relative;
+  text-align: center;
+  width: 100%;
+  padding: 0 100px;
+}
+.stepLabel,
+.figureTitle span,
+.heroPick .banner > span {
+  font: 900 12px Nunito;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ffda89;
+}
+.stageHeading h2 {
+  margin: 6px 0 0;
+  color: #fff0c8;
+  font: normal clamp(46px, 5vw, 84px) / 0.92 var(--cap);
+  letter-spacing: 0.012em;
+  text-shadow:
+    0 3px #7d462a,
+    0 5px 9px #000;
+}
+.stageBack {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  padding: 10px 17px;
+  background: #171625b8;
+  border: 1px solid #92704e;
+  border-radius: 5px;
+  font-size: 16px;
+}
+.selection,
+.tailor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: min(1420px, 100%);
+  padding: clamp(27px, 6dvh, 70px) 0 clamp(25px, 5dvh, 60px);
+}
+.selection {
+  height: 100dvh;
+  min-height: 460px;
+  justify-content: space-between;
+}
+.roster {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(95%, 148dvh);
+  height: 61%;
+  gap: 1%;
+}
+.heroPick {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+  height: 100%;
+}
+.heroPick .modelSlot {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  max-height: 43dvh;
+}
+.heroPick:before {
+  content: '';
+  position: absolute;
+  inset: 0 -6% 12%;
+  background: radial-gradient(ellipse at 50% 70%, #ffd07848, transparent 63%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.heroPick:hover:before,
+.heroPick:focus-visible:before {
+  opacity: 1;
+}
+.banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 97%;
+  padding: 10px 0 11px;
+  color: #fff0d1;
+  text-shadow: 0 2px 3px #0e0b16;
+  background: linear-gradient(90deg, transparent, #100f1ce6 20%, #100f1ce6 80%, transparent);
+  border-block: 1px solid;
+  border-image: linear-gradient(90deg, transparent, #d39855, transparent) 1;
+}
+.banner:before {
+  position: absolute;
+  content: '';
+  transform: rotate(45deg);
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  background: #e4ad61;
+  box-shadow: 0 0 6px #ffe277;
+}
+.heroPick:is(:hover, :focus-visible) .banner {
+  background: linear-gradient(90deg, transparent, #4c2b25f5 16%, #4c2b25f5 84%, transparent);
+  color: #ffda78;
+}
+.banner strong {
+  font: normal clamp(30px, 3.5vw, 55px) / 1.07 var(--cap);
+}
+.banner small {
+  font-size: clamp(12px, 1.18vw, 17px);
+  color: #e4dfef;
+}
+.rosterHint {
+  text-shadow: 0 2px 5px #000;
+  font-size: 16px;
+  color: #ece4d9;
+  text-align: center;
+}
+.tailor {
+  width: min(1010px, 100%);
+  padding: 24px 0;
+}
+.tailor .stageHeading h2 {
+  font-size: clamp(38px, 4.3vw, 60px);
+}
+.fitting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(400px, 45%);
+  gap: clamp(20px, 5vw, 80px);
+  width: 100%;
+  margin-top: 26px;
+}
+.mannequin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at center, #627a8438, #10111b87 70%);
+}
+.figureTitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+.figureTitle span {
+  display: block;
+}
+.figureTitle strong {
+  font: normal 40px/0.95 var(--cap);
+  color: #fff0c3;
+  text-shadow: 0 2px 6px #000;
+}
+.figureTitle .classFace,
+.heroSummary .classFace {
+  width: 66px;
+  height: 66px;
+  box-shadow:
+    0 0 0 2px #e1b572,
+    0 3px 10px #0d0e1ae0;
+  border-radius: 7px;
+}
+.studio {
+  width: 100%;
+  min-height: 290px;
+  flex: 1;
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  overflow: hidden;
+}
+.studio:active {
+  cursor: grabbing;
+}
+.studio .modelSlot {
+  position: absolute;
+  inset: 0;
+}
+.studio:before {
+  content: '';
+  position: absolute;
+  bottom: 4%;
+  left: 12%;
+  right: 12%;
+  height: 14%;
+  border-radius: 50%;
+  border: 1px solid #d2aa6677;
+  box-shadow: inset 0 1px 12px #ffc05345;
+  background: radial-gradient(ellipse, #100d19e8 30%, #2a1e27cd 64%, #c68c533d 66%, #15121d96 69%);
+}
+.studio.zoom:before {
+  display: none;
+}
+.spinner,
+.dressExtras,
+.lookActions {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.dressExtras,
+.lookActions {
+  margin: 8px 0 13px;
+}
+.spinner button,
+.dressExtras button,
+.rollRow button {
+  font-size: 14px;
+  background: #171625d1;
+  color: #ede2cb;
+  border: 1px solid #826951;
+  border-radius: 4px;
+  min-height: 34px;
+  min-width: 43px;
+  padding: 5px 13px;
+}
+.spinner button[aria-label] {
+  font-size: 22px;
+  line-height: 1;
+}
+.dressExtras button {
+  border: 0;
+  color: #ffdc8b;
+}
+.lookPane {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: linear-gradient(145deg, #2e2839f7, #141521fb 71%);
+  border: 1px solid #b28c5a;
+  box-shadow:
+    inset 0 0 0 4px #12121e,
+    0 9px 32px #09081697;
+  border-radius: 10px;
+  min-width: 0;
+}
+.heroTitle,
+.settingHead,
+.styleField,
+.rollRow,
+.heroSummary,
+.cycleLook {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.heroTitle,
+.styleField,
+.settingHead {
+  font-size: 15px;
+  color: #eee5d9;
+}
+.heroTitle input,
+.cycleLook select {
+  width: 62%;
+  min-width: 0;
+  font: 800 16px Nunito;
+  background: #141421;
+  border: 1px solid #685775;
+  border-radius: 5px;
+  padding: 10px;
+  color: #ffe5ac;
+}
+.genderRow,
+.lookTabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.genderRow button,
+.lookTabs button {
+  font-size: 15px;
+  padding: 10px 0;
+  background: #242438;
+  border-radius: 5px;
+  color: #ddd7e9;
+  border: 1px solid #554a61;
+}
+.genderRow button[aria-pressed='true'] {
+  background: #593830;
+  color: #ffe79b;
+  border-color: #efbc6e;
+}
+.lookTabs button {
+  border: 0;
+  background: none;
+  border-radius: 0;
+  border-bottom: 2px solid #4e4451;
+}
+.lookTabs button[aria-pressed='true'] {
+  border-color: #ffd275;
+  color: #ffd275;
+}
+.lookFields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 227px;
+}
+.cycleLook {
+  width: 64%;
+  gap: 3px;
+}
+.cycleLook button {
+  color: #ffdb8b;
+  flex-shrink: 0;
+  background: #3e374b;
+  border-radius: 5px;
+  width: 37px;
+  height: 42px;
+  font: normal 32px/1 var(--cap);
+}
+.cycleLook select {
+  appearance: none;
+  text-align: center;
+  flex: 1;
+  padding: 7px 1px;
+  font-size: 15px;
+  height: 42px;
+}
+.settingHead span {
+  font-size: 13px;
+  color: #bcb2ce;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+  margin: 7px 0;
+}
+.swatches button {
+  border-radius: 5px;
+  aspect-ratio: 1;
+  box-shadow: inset 0 0 0 1px #ffefbf45;
+  background: var(--paint);
+}
+.swatches button[aria-pressed='true'] {
+  outline: 2px solid #ffe392;
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 1px #100d18;
+}
+.rollRow {
+  margin-top: auto;
+}
+.rollRow button {
+  font-size: 14px;
+  border: 0;
+  background: none;
+  color: #d0bfd6;
+  padding: 2px;
+}
+.heroContinue {
+  font: normal 28px/0.95 var(--cap);
+  border: 1px solid #ffda78;
+  background: linear-gradient(#ffeaac, #e7a344);
+  border-radius: 6px;
+  color: #351b17;
+  padding: 12px;
+  box-shadow: 0 3px #8c5029;
+}
+.setupPane .startFields {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.heroSummary {
+  background: #141421aa;
+  margin: 18px 0 10px;
+  border-radius: 6px;
+  padding: 10px 14px;
+  gap: 14px;
+}
+.heroSummary .classFace {
+  width: 44px;
+  height: 44px;
+}
+.heroSummary strong,
+.heroSummary small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.heroSummary strong {
+  font-size: 17px;
+  color: #ffe1a0;
+}
+.heroSummary div {
+  margin-right: auto;
+}
+.heroSummary button {
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .fitting {
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr) minmax(315px, 49%);
+  }
+  .stageHeading {
+    padding: 0 75px;
+  }
+  .stageBack {
+    font-size: 14px;
+    padding: 8px 9px;
+  }
+  .lookPane {
+    padding: 16px;
+    gap: 12px;
+  }
+  .heroTitle,
+  .styleField,
+  .settingHead,
+  .genderRow button,
+  .lookTabs button,
+  .cycleLook select {
+    font-size: 13px;
+  }
+  .cycleLook button {
+    width: 30px;
+  }
+  .swatches {
+    gap: 4px;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .swatches button {
+    height: 27px;
+    aspect-ratio: auto;
+  }
+  .lookFields {
+    min-height: 200px;
+  }
+}
+@media (max-width: 620px) {
+  .selection {
+    min-height: 635px;
+    padding: 22px 0 16px;
+  }
+  .roster {
+    height: auto;
+    flex: 1;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    min-height: 0;
+    margin: 12px 0;
+    gap: 9px;
+  }
+  .banner {
+    padding: 6px 0;
+  }
+  .banner strong {
+    font-size: 31px;
+  }
+  .heroPick .banner > span {
+    font-size: 10px;
+  }
+  .heroPick .modelSlot {
+    max-height: 29dvh;
+  }
+  .rosterHint {
+    font-size: 13px;
+  }
+  .tailor {
+    padding: 16px 0;
+  }
+  .fitting {
+    display: flex;
+    flex-direction: column;
+    margin-top: 12px;
+    gap: 4px;
+  }
+  .stageHeading {
+    padding: 0 0 0 78px;
+    text-align: right;
+  }
+  .stageHeading h2,
+  .tailor .stageHeading h2 {
+    font-size: clamp(30px, 8.8vw, 47px);
+  }
+  .stageHeading .stepLabel {
+    font-size: 10px;
+  }
+  .mannequin {
+    height: clamp(246px, 31dvh, 310px);
+    display: grid;
+    grid-template-columns: 1fr 105px;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    padding: 4px;
+  }
+  .studio {
+    min-height: 0;
+    height: 100%;
+    grid-area: 1/1/4/2;
+  }
+  .figureTitle {
+    margin-top: 0;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+  .figureTitle .classFace {
+    width: 46px;
+    height: 46px;
+  }
+  .figureTitle span {
+    font-size: 9px;
+  }
+  .figureTitle strong {
+    font-size: 25px;
+  }
+  .spinner,
+  .dressExtras {
+    display: grid;
+    gap: 4px;
+    width: 100%;
+  }
+  .spinner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .spinner button,
+  .dressExtras button {
+    font-size: 12px;
+    padding: 4px 1px;
+    min-height: 29px;
+  }
+  .spinner button[aria-label] {
+    font-size: 19px;
+  }
+  .dressExtras {
+    margin: 4px 0;
+  }
+  .lookPane {
+    gap: 9px;
+  }
+  .lookFields {
+    min-height: 182px;
+    gap: 7px;
+  }
+  .cycleLook button,
+  .cycleLook select {
+    height: 37px;
+  }
+  .heroTitle input {
+    padding: 6px 10px;
+  }
+  .heroSummary .classFace {
+    width: 37px;
+    height: 37px;
+  }
+  .heroSummary {
+    padding: 8px;
+    gap: 9px;
+  }
+  .heroSummary strong {
+    font-size: 15px;
+  }
+  .setupPane .startFields label:first-child {
+    grid-column: auto;
+  }
+  .heroContinue {
+    font-size: 25px;
+  }
+}
+/* In a short landscape window the dressing controls scroll beside the model. */
+@media (min-width: 621px) and (max-height: 660px) {
+  .tailor,
+  .selection {
+    padding: 10px 0;
+    min-height: 330px;
+    height: 100dvh;
+  }
+  .stageHeading h2,
+  .tailor .stageHeading h2 {
+    font-size: 36px;
+    margin: 4px 0;
+  }
+  .stageHeading .stepLabel {
+    display: none;
+  }
+  .stageBack {
+    top: 0;
+    padding: 8px 12px;
+  }
+  .selection .roster {
+    height: 69%;
+    transform: none;
+    width: min(98%, 176dvh);
+  }
+  .rosterHint {
+    font-size: 13px;
+  }
+  .heroPick .banner {
+    padding: 5px 0;
+  }
+  .heroPick .banner strong {
+    font-size: 30px;
+  }
+  .heroPick .banner > span {
+    font-size: 10px;
+  }
+  .tailor .fitting {
+    flex: 1;
+    min-height: 0;
+    margin-top: 10px;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .tailor .lookPane {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 13px 17px;
+    gap: 9px;
+  }
+  .tailor .lookFields {
+    gap: 8px;
+    min-height: auto;
+  }
+  .mannequin,
+  .studio {
+    min-height: 0;
+  }
+  .mannequin .figureTitle {
+    gap: 9px;
+    margin-top: 4px;
+  }
+  .figureTitle .classFace {
+    width: 36px;
+    height: 36px;
+  }
+  .figureTitle strong {
+    font-size: 25px;
+  }
+  .figureTitle span {
+    font-size: 9px;
+  }
+  .spinner button,
+  .dressExtras button {
+    padding: 4px 9px;
+    min-height: 28px;
+    font-size: 13px;
+  }
+  .dressExtras {
+    margin: 4px 0;
+  }
+  .cycleLook select,
+  .cycleLook button {
+    height: 35px;
+  }
+  .genderRow button,
+  .lookTabs button,
+  .heroTitle input {
+    padding-block: 6px;
+  }
+}

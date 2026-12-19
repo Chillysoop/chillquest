@@ -1,0 +1,51 @@
+.riverFace{
+  display:inline-block;flex:none;width:54px;height:54px;
+  border-radius:50%;vertical-align:middle;overflow:hidden;
+  box-shadow:0 0 0 2px #cc9249,0 0 0 4px #251727;
+  background:radial-gradient(circle at 35% 24%,#ffe18a 0,#bf6234 73%,#753339)
+}
+.riverFace:before{content:"";display:block;width:100%;height:100%;background-image:url("@castSheet");background-position:var(--face);background-size:var(--sheet);background-repeat:no-repeat}
+.riverFace:first-child{margin:4px}
+.detail.roadFriend{padding:12px 15px;margin:10px 0 15px}
+.roadFriend .roadIdentity{display:flex;align-items:center;gap:10px}
+.roadIdentity .riverFace:first-child{height:37px;width:37px;margin:2px}
+.detail.roadFriend .actions{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;margin-top:10px}
+.detail.roadFriend .actions .btn{flex:1 1 106px;margin:0;line-height:1.23}
+.detail.roadFriend p{margin:8px 0 2px}
+.roadcard.roadTalk{max-height:min(74vh,580px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+.roadTalk .actions{display:flex;flex-wrap:wrap;gap:8px}
+.roadTalk .actions .btn{flex:1 1 104px;white-space:normal;line-height:1.22}
+.roadTalk p{margin:9px 0;line-height:1.35}
+.roadcard.offer>.riverFace{float:left;margin:0 13px 5px 1px}
+.roadcard.offer>.riverFace~p{clear:both}
+.hearthTalk .hearthRow .riverFace,.subhead>.riverFace{width:38px;height:38px;margin-right:9px}
+.hearthTalk .hearthRow b{display:flex;align-items:center}
+.guideTitle .riverFace{width:66px;height:66px;margin-right:12px;background:#563354}
+.guideTitle>.bossFace{display:flex;align-items:center}
+.dossier details.riverLegend{padding:6px 2px 9px;color:#e8d4ae}
+.riverLegend summary,section.riverLedger summary{cursor:pointer}
+section.riverLedger{max-width:620px;margin:0 auto;padding:4px 3px 14px;color:#f6e5c8}
+section.riverLedger .bookLead,section.riverLedger article{display:flex;gap:16px;align-items:center}
+section.riverLedger .bookLead{padding:13px 16px;background:radial-gradient(ellipse at bottom right,#2a554f,#19333c);border:1px solid #648a7e;border-radius:14px}
+section.riverLedger .bookLead h3{margin:3px 0 0;font:normal 34px/1 Jersey,sans-serif;color:#ffe5ac}
+section.riverLedger .bookLead .riverFace{width:78px;height:78px}
+section.riverLedger p{font:normal 15px/1.52 Nunito,sans-serif;margin:11px 3px;color:#e8e3e4}
+section.riverLedger details{border-top:1px solid #635063}
+section.riverLedger summary{padding:13px 2px;color:var(--gold);font-weight:bold}
+section.riverLedger article{border-radius:10px;background:#1716269c;margin-bottom:10px;padding:13px}
+section.riverLedger article .ico.classFace,section.riverLedger article .riverFace{width:67px;height:67px;flex:none}
+section.riverLedger article h4{margin:0;color:#ffdb90;font-size:16px}
+section.riverLedger article p{margin:4px 0 0;font-size:14px}
+section.riverLedger .actions{margin:12px 0}
+@media(max-width:550px){
+  section.riverLedger article{gap:10px;padding:10px;align-items:flex-start}
+  section.riverLedger .bookLead .riverFace,section.riverLedger article .ico.classFace,section.riverLedger article .riverFace{width:48px;height:48px}
+  .roadcard.offer>.riverFace,.guideTitle .riverFace{width:40px;height:40px}
+  section.riverLedger .bookLead h3{font-size:27px}
+  section.riverLedger p{font-size:14px}
+}
+
+
+.riverLink{margin-top:10px}
+
+section.riverLedger article p em{display:block;color:#9ed9d1;font-size:13px;margin:3px 0 5px}

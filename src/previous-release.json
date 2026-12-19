@@ -1,0 +1,1863 @@
+{
+  "version": "0.95.1",
+  "notes": [
+    {
+      "tag": "New feature",
+      "style": "new",
+      "title": "On-screen quest tracker",
+      "body": "The left side of the screen shows active quest titles, current tasks and progress. The current task appears first. Selecting a quest opens the journal, and the list can be collapsed during combat."
+    }
+  ],
+  "earlier": [
+    {
+      "version": "0.95.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Escort and defense objectives",
+          "body": "Escort quests now include combat on the return trip. Defenses give damage protection near the active objective while enemies attack from different directions."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Pursuits and shielded enemies",
+          "body": "Recovery quests can involve intercepting a moving target or breaking a shield maintained by support enemies. A missed interception keeps the quest playable."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Bounty investigations",
+          "body": "Fights reveal short clues that identify the target. Regional bounties vary the opposition and routes, and completed postgame bounties rotate to a different case."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Bounty progress",
+          "body": "Paused bounties keep their case, clues and completed stages. The journal hides the target’s identity until the evidence is collected."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Quest guidance",
+          "body": "Offers preview the type of combat. The journal, distance indicator and map follow the current objective as it changes."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Auto combat on quest trails",
+          "body": "A distant movement order could leave a ranged attacker outside the hero’s guard radius and stall the quest. Auto combat now clears engaged enemies before resuming the order."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Quest history",
+          "body": "The journal no longer lists a quest as skipped by Idle after it has been picked up on a return visit."
+        }
+      ]
+    },
+    {
+      "version": "0.94.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Chapter travel",
+          "body": "Town waypoints now link chapters with saved maps and unlocked towns on both sides. The return portal preserves the previous trail."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Campaign continuity",
+          "body": "Each chapter keeps its explored terrain, remaining loot, local quests and shop stock. Equipment, chest contents, reputation and decisions carry across chapters."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Idle travel",
+          "body": "During return visits, Idle uses a town waypoint to resume the unfinished campaign once local trips and movement orders are complete."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Campaign progress",
+          "body": "The quest journal tracks exploration and quest completion by chapter. Return visits leave the main objective and your original victory intact."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Local saves",
+          "body": "Long campaigns now save earlier maps and stored equipment separately to free up room for autosaves. Downloaded backups still include the entire campaign."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Guild storage",
+          "body": "Large Guild collections now use less browser storage without removing victories."
+        }
+      ]
+    },
+    {
+      "version": "0.93.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Save notice",
+          "body": "Starting a campaign requires confirming where progress is saved and when it can be lost. If storage is blocked, the notice warns that closing or reloading the tab ends the game. Continuing a saved campaign skips this step."
+        }
+      ]
+    },
+    {
+      "version": "0.92.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Campaign storage",
+          "body": "Large saves compress equipment rolls, exploration history and world state. Suspended routes use the same compact format during contracts and outings. Existing campaigns load without conversion steps."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Failed save retries",
+          "body": "A failed write now waits before retrying. Repeated inputs and paused decisions no longer trigger continuous save attempts."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Save failure warning",
+          "body": "An unsaved progress warning stays visible until a successful save. It offers a downloadable backup for campaigns that allow backups."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Postgame contract return",
+          "body": "Idle could still wander after exhausting routine town visits. It now checks for a return to the nearest eligible waypoint across the cleared world, including after reloading a contract."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Phone objective visibility",
+          "body": "Speed controls now leave room for the objective when the map controls are collapsed or expanded."
+        }
+      ]
+    },
+    {
+      "version": "0.91.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Ascension setup",
+          "body": "Ascension setup explains its fixed rules in place of the normal difficulty picker."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Ascension labels",
+          "body": "The active Ascension modes appear in the header, chapter results and saved campaigns."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Locked difficulty",
+          "body": "Selecting locked Hardcore explains the requirement for unlocking it."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Ended campaign slots",
+          "body": "Ended Hardcore campaigns remain reviewable until their slot is reused and no longer count against active capacity."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Campaign labels",
+          "body": "Changing travel alone no longer labels the campaign as Custom."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Starting options",
+          "body": "Guided start and Start in the wilds now have separate radio buttons."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Update timing",
+          "body": "The automatic update window closes when leaving the main menu so it cannot cover class selection."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Navigation labels",
+          "body": "Hero keeps its tab name and results use Progression for character upgrades."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Guild identification",
+          "body": "Guild tabs include a class portrait, level and mode. New campaigns suggest names that distinguish heroes already saved."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Equipment effects",
+          "body": "Comparisons explain what a new infusion or equipment effect does alongside the verdict."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Hidden bonuses",
+          "body": "The equipment summary counts additional bonuses shown under Details after reforging."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Rune spending",
+          "body": "Idle records rune selections and enchantment costs. Players can reserve both decisions for themselves in Idle settings."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Faction standing",
+          "body": "Routine activities award less reputation at higher ranks. Contracts keep their full value."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Town services",
+          "body": "The town directory lists services and quest contacts. Selecting a destination sends the hero there on foot."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Waypoint tabs",
+          "body": "Travel, contracts, factions, writs and the relic journal have separate tabs."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Recommended tactics",
+          "body": "Each class has a recommended combat preset. Advanced contains targeting, saved presets, sequences and footwork."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Settings tabs",
+          "body": "Game, Idle, Audio, Display and Saves group related settings together."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Glossary dismissal",
+          "body": "Glossary hints close on an outside click, Escape or a panel change."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Feedback difficulty",
+          "body": "The feedback form lists only currently playable difficulty options."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Phone controls",
+          "body": "The map and travel, combat and Idle controls start collapsed behind a single button on phones."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Phone inventory",
+          "body": "Backpack tiles show a slot icon and an arrow for upgrades alongside the price."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Touch guidance",
+          "body": "Mobility instructions in Tactics describe taps on touch devices."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Backpack space",
+          "body": "With Sell spares enabled, Idle can return early to store spare items while protecting locks, upgrades and saved outfits."
+        }
+      ]
+    },
+    {
+      "version": "0.90.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Sidestep control",
+          "body": "Manual combat adds a Sidestep button on desktop and phone. It uses the equipped movement skill and shares its cooldown. Training explains right-click movement and both mobility keys."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Manual targeting",
+          "body": "After training, Manual selects a nearby enemy and repeats basic attacks in range. A target card explains how to switch opponents. Movement orders take priority."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Early combat protection",
+          "body": "Manual heroes on Easy and Medium take less damage in the starting district."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Boss counter hints",
+          "body": "The boss bar holds a single counter hint long enough to read. Attack warnings and interrupt readiness still update immediately."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Status effect sources",
+          "body": "Counter hints identify infusions that supply required status effects so players can tell which gear enables the counter."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Upgrade reminders",
+          "body": "Chill links directly to the gear shortlist from dungeon entrances, deeper floor prompts and boss encounters when upgrades are available."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Inventory selection",
+          "body": "Equipping an item keeps the new piece selected. A repeated click no longer equips the previous piece again."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Combat framing",
+          "body": "The camera shifts toward combat targets and leaves room for the header. The opening opponent starts to the side when terrain allows."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Paused combat labels",
+          "body": "Pausing hides floating combat numbers and loot labels so they cannot cover the hero during a decision."
+        }
+      ]
+    },
+    {
+      "version": "0.89.0",
+      "notes": [
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Postgame work",
+          "body": "Idle returns to a nearby unlocked town waypoint for another eligible contract. Completed field postings reopen in free exploration. Contract risk defaults to Risk 1 after victory unless the player set a limit. Off still prevents automatic contracts."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Contract controls",
+          "body": "Taking a contract no longer switches off Idle. Automatic expeditions still require travel to a known entrance."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Hard and Hardcore",
+          "body": "Enemies on Hard and Hardcore have more health and deal more damage. Both modes use the same combat rules."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Ascension challenge",
+          "body": "Each additional Ascension mode raises enemy health and damage. The Guild shows an expedition goal after a combined clear."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Easy bonuses",
+          "body": "Easy caps level bonuses to attack, health and armor. The difficulty panel shows the current attack and health bonus."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Difficulty changes",
+          "body": "Changing difficulty requires confirmation. Ascension replaces the difficulty picker with fixed campaign rules and locks difficulty during play."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Difficulty suggestions",
+          "body": "Only time in combat without losing health counts toward suggestions. Ascension runs no longer receive them."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Away progress",
+          "body": "Idle continues past routine milestones and lists them in the away summary. Chapter endings and decisions requiring input still pause play."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Skipped district quests",
+          "body": "The journal identifies districts Idle passed without starting the local quest and explains why."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Campaign pacing",
+          "body": "Idle returns to the campaign road after long wandering detours later in the campaign. Manual orders and Explore All keep priority."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Critical damage",
+          "body": "Critical chance above the cap now adds critical damage. The character sheet identifies the extra damage in its stat breakdown."
+        }
+      ]
+    },
+    {
+      "version": "0.88.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Automatic loot hunts",
+          "body": "Idle fills empty slots first, then rotates through weaker slots. Only tougher enemies advance automatic hunts once the hero is fully equipped. Player-selected hunts still count every kill."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Town chest visits",
+          "body": "Idle stores spare gear during planned town visits to make room before the pack fills."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Equipment progression",
+          "body": "Higher tiers give larger main stat increases. Later bosses in the opening chapter drop higher-tier gear. Routine shop restocks in that chapter now cap at Epic."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Road encounter difficulty",
+          "body": "Later patrols in the opening chapter have more health on Medium and Hard. Hard patrols also deal more damage."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Relic comparisons",
+          "body": "Gear comparisons counted the same power twice on rings. Duplicate powers now count once, and preferred effects carry less weight against stronger stats."
+        }
+      ]
+    },
+    {
+      "version": "0.87.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Smart Loot",
+          "body": "Enemy drops, quest rewards and merchant stock now contain universal gear or items for the current class. Stats still roll independently of equipped skills."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Slot and power hunts",
+          "body": "Loot hunts use the current class automatically. Existing hunts keep their slot and points when a target belongs to another class."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Relic journal and bounties",
+          "body": "The journal counts only compatible powers. Bounties offer relics the hero can equip, and previously collected items stay in the save."
+        }
+      ]
+    },
+    {
+      "version": "0.86.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Solo campaigns",
+          "body": "Recruitment, leader switching and party orders have been removed. Combat, upgrades and tactics now stay with the same hero throughout a run."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Existing campaign saves",
+          "body": "Returning players keep their active hero. Equipment worn by a former companion moves to the town chest. Previous Guild victories remain available."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Solo healing bonuses",
+          "body": "Equipment that shared healing with a companion now increases healing received by the wearer."
+        }
+      ]
+    },
+    {
+      "version": "0.85.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Class skills that build on earlier hits",
+          "body": "New skills turn shields into damage, repeat direct hits, reward sustained fire on a target or convert bleeding into healing. Branches and runes change how each skill works."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Skill timing in Auto and Idle",
+          "body": "Combat presets can reserve new skills for a sequence or wait for a group of targets. Idle follows saved skill preferences when spending points."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Skill bar counters for follow-up attacks",
+          "body": "A counter on the skill icon shows how many follow-up attacks remain while an effect is active."
+        }
+      ]
+    },
+    {
+      "version": "0.84.0",
+      "notes": [
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Skill cooldowns and training",
+          "body": "Skill descriptions now distinguish the starting cooldown from time saved during combat. The skill tree shows how much training counts toward the current level cap."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Stat breakdowns and shorter item cards",
+          "body": "Character stats show bonuses and penalties by source. Gear cards lead with key stats and a comparison, with rolls and interactions under Details."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Automatic equipment changes",
+          "body": "Settings show who chooses equipment. The log names the item equipped automatically and what it replaced."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Merchant stop preference",
+          "body": "Automatic travel can skip shops while keeping forge prompts and manual shop visits available."
+        }
+      ]
+    },
+    {
+      "version": "0.83.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Guided campaign start",
+          "body": "A longer opening teaches one combat concept at a time. Progress saves between fights, and the wilderness start still skips the introduction."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Attack warnings",
+          "body": "A prompt explains how to avoid a heavy attack as the warning appears. Manual players can sidestep with a button or ground input."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "First equipment comparison",
+          "body": "Players can compare and equip their first find before the next fight. Idle handles gear and skill choices automatically."
+        }
+      ]
+    },
+    {
+      "version": "0.82.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Playtest feedback",
+          "body": "Rate any part of a session or write a short note. Check the play style, difficulty and display settings before sharing. Your campaign stays on your device."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Offline feedback",
+          "body": "Copy feedback into a message when playing the download or when a connection drops."
+        }
+      ]
+    },
+    {
+      "version": "0.81.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Camera tracking",
+          "body": "The camera eases into turns at every travel speed. During combat it favors nearby threats and your selected target. Reduced motion keeps the zoom steady."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Combat footwork",
+          "body": "Enemies now step sideways and backpedal when moving around their target. Heroes ease back into a guard stance after attacking."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Crowded fights",
+          "body": "In large groups, most enemies use smaller health bars and shorter status indicators. Bosses, selected targets and enemies preparing attacks keep their full bars."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Terrain loading",
+          "body": "Scenery loads just beyond the camera in smaller steps. Nearby terrain stays ready when the hero doubles back."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Equipment changes",
+          "body": "Changing equipment mid-stride no longer resets the hero’s facing or interrupts the walking animation."
+        }
+      ]
+    },
+    {
+      "version": "0.80.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Shared equipment",
+          "body": "Idle gives shared gear to the hero with the largest estimated improvement. It checks both ring slots and waits until combat ends to make swaps that reduce health."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Retreat timing",
+          "body": "Idle weighs incoming attacks against available healing, shields and potion reserves. A custom retreat threshold still sets when the party can withdraw."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Idle progress review",
+          "body": "The return screen lists newly equipped and upgraded items by slot, counts retreats and gives pinned effects priority when selecting spare gear for review."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Stored loot and reserved gold",
+          "body": "Spare items moved to the town chest during catch-up now stay available for review. Idle also excludes reserved gold when deciding whether a supply trip is worthwhile."
+        }
+      ]
+    },
+    {
+      "version": "0.79.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Opening combat",
+          "body": "The guided start opens with a short fight that earns experience and loot. Progress carries into the campaign, including after a save and reload."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Learning to target",
+          "body": "Manual combat gives new players time to select an enemy before it attacks. Auto combat demonstrates basic attacks and shows how to take control."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "First equipment comparison",
+          "body": "The first gear tip opens the comparison directly. Reviewing the item clears the reminder so it stays off the next level-up card."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Early skill choices",
+          "body": "The skill bar hides empty slots until the first level-up. The first skill prompt explains how the current combat mode uses a new ability."
+        }
+      ]
+    },
+    {
+      "version": "0.78.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Gear shortlist",
+          "body": "Inventory ranks unlocked upgrades by slot for each hero across the backpack and held loot. Separate suggestions highlight equipment that changes a technique or activates a bonus."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Equipment tradeoffs",
+          "body": "Comparisons show which powers, set bonuses and socket combinations a hero would gain or lose before equipping or buying gear."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Faster duplicate review",
+          "body": "Shops and forges show compact rows with individual payouts. Players can compare each duplicate with the spare they keep and exclude Rare gear in one step."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Safer bulk sales",
+          "body": "Manual sale and salvage reviews leave out close tradeoffs and gear that enables a different active technique for either hero."
+        }
+      ]
+    },
+    {
+      "version": "0.77.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Boss counterattacks",
+          "body": "Dungeon bosses respond to different tactics. Positioning, status effects and well-timed defenses can expose a boss for extra damage."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Enemy attack patterns",
+          "body": "Road captains combine attacks in different orders. Later guardians use distinct phase attacks, and Hard and Hardcore dungeon follow-ups now depend on the boss."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Interrupt warnings",
+          "body": "The boss display keeps defenses visible during attack warnings. Manual combat highlights Push or Pull when it can stop the cast."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Exposed targets",
+          "body": "Automated targeting and skill conditions now recognize broken guardian shields and exposed armor."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Ground warnings",
+          "body": "Some delayed area attacks lost their outline when the hero stepped inside. Their borders and countdowns now stay visible until impact."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Phone combat layout",
+          "body": "During boss fights on narrow screens, the minimap folds into a Map button to leave more room for attack warnings."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Repeating attacks",
+          "body": "Some commanders repeated the wrong attack after a cooldown. They now alternate attacks in the intended order."
+        }
+      ]
+    },
+    {
+      "version": "0.76.0",
+      "notes": [
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Campaign difficulty",
+          "body": "Enemy strength in Hard and Hardcore caves and dungeons no longer drops back to early campaign levels between chapters."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Boss attacks and support",
+          "body": "On Hard and Hardcore, dungeon bosses can attack at range between casts. Disrupt their guards to weaken coordinated hits. Breaking a boss’s defenses can prevent a follow-up attack."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Dungeon retreats",
+          "body": "On Hard and Hardcore, an automated party in trouble can withdraw to the surface. Returning to the same entrance preserves cleared rooms and damage dealt to enemies."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Entrance ratings",
+          "body": "Later Hard and Hardcore ratings factor in elemental resistance, combat stance, potion settings and companion health."
+        }
+      ]
+    },
+    {
+      "version": "0.75.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Hardcore difficulty",
+          "body": "Play on Hard from start to finish to unlock Hardcore. It uses the same combat rules as Hard. A full party defeat ends the run permanently, including during Idle play."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Hardcore saves",
+          "body": "Surviving parties can pause and resume. After defeat, Saved games keeps the results and Continue skips the fallen party. Hardcore runs cannot change difficulty or create backup copies."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Difficulty records",
+          "body": "The Heroes’ Guild marks Hard and Hardcore victories. A qualifying win keeps Hardcore available even after you delete the campaign save."
+        }
+      ]
+    },
+    {
+      "version": "0.74.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Campaign difficulty",
+          "body": "Easy, Medium and Hard are available from the start with any play style. Medium is the default. Difficulty changes between encounters apply to the whole party. Hardcore remains locked."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Easy level bonuses",
+          "body": "Heroes gain extra attack, defense and health as they level. Individual hits deal less damage, so an early build stays useful longer."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Hard combat",
+          "body": "Tougher enemy groups and stronger heavy attacks put more pressure on defenses. Alternating damage types, triggering reactions and attacking during openings help break through guards. Switching to Idle keeps these rules in effect."
+        }
+      ]
+    },
+    {
+      "version": "0.73.0",
+      "notes": [
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Postgame exploration",
+          "body": "Heroes could pace between the same spots after mapping every trail. They now revisit different branches across the explored world."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Idle contract renewal",
+          "body": "Idle could stop pursuing repeat expeditions and relic hunts on a fully explored map. Heroes now revisit familiar towns along the way and keep the selected risk limit."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Campaigns open in multiple tabs",
+          "body": "An older tab could overwrite progress or restore a deleted campaign. It now stops and offers a backup of its own progress when the save changes elsewhere."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Movement and targeting",
+          "body": "Rapid orders now share fewer autosaves to reduce input delays in long campaigns. Switching tabs still saves the latest order immediately."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Phone pause controls",
+          "body": "The resume button could cover the combat switch on narrow screens. Both controls now have separate tap targets."
+        }
+      ]
+    },
+    {
+      "version": "0.72.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Expedition difficulty",
+          "body": "Postgame expeditions use endgame enemies even in early districts. Groups survive opening attacks longer, and boss health grows more slowly with depth. Enemy health also scales with party size."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Combat modifiers",
+          "body": "Postgame bosses can fire back at distant heroes. In deeper expeditions, the chosen danger changes the follow-up attack. Interrupts now cancel linked attacks."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Equipment rewards",
+          "body": "Deeper postgame expeditions can award higher-tier equipment. The expedition panel shows the tier bonus before you commit."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Idle contracts",
+          "body": "Idle could stop accepting contracts permanently after victory. Town visits now restore eligibility for contracts within the saved risk limit."
+        }
+      ]
+    },
+    {
+      "version": "0.71.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Idle catch-up",
+          "body": "The Idle switch explains when progress continues away from the tab. On return, review progress and lock spare finds before automatic trading resumes."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Automated exploration",
+          "body": "Shortcuts could take heroes past unfinished campaign objectives. Automatic travel now checks for missed objectives and Idle catch-up pauses at major milestones. Side quests remain optional."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Play after victory",
+          "body": "Continue with the same heroes, gear and world for contracts, expeditions and Eclipse. The Guild preserves the original victory record. Ascension still starts a fresh campaign."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Smaller campaign saves",
+          "body": "Exploration and nearby encounters take less storage. Routine saves run less often, with immediate saves for player decisions and when the tab is hidden."
+        }
+      ]
+    },
+    {
+      "version": "0.70.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Progression tabs",
+          "body": "Skill trees, traits and passives share one panel. The total includes all unspent upgrades, and each tab shows which choices are available."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Automation settings",
+          "body": "Customize uses the same controls before and during a campaign. Help beside the controls explains when exploration and training will pause."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Difficulty selection",
+          "body": "New campaigns include a difficulty choice. A stretch without taking damage prompts an optional suggestion to raise the difficulty. Entrance ratings now account for the selected difficulty."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Early equipment choices",
+          "body": "Shop cards show the purchase price first. Early comparisons fold extra details away, and advanced crafting and optional activities appear as the campaign progresses."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Menu navigation",
+          "body": "First visits open on the title screen. Escape now returns to the previous panel, and notifications stay clear of the character sheet."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Combat and map labels",
+          "body": "Crowded damage numbers leave room for critical hits and clear at victory. Order labels move clear of nearby place names."
+        }
+      ]
+    },
+    {
+      "version": "0.69.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Walking and stopping",
+          "body": "Heroes accelerate from rest and slow down as they reach a destination. They keep their stride through intermediate turns."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Cornering and camera movement",
+          "body": "Heroes round bends when the ground is clear and lean into turns. The camera follows the direction they are moving, so a change of route no longer pulls the view ahead of them."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Walking in town",
+          "body": "The walking animation could restart every frame in town. Footsteps and leg movement now stay in sync through the streets."
+        }
+      ]
+    },
+    {
+      "version": "0.68.1",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Quest cards",
+          "body": "Quest offers and journal entries share a parchment design with a red wax seal. Dark ink separates objectives and rewards from the surrounding menus."
+        }
+      ]
+    },
+    {
+      "version": "0.68.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Manual basic attacks",
+          "body": "Basic attacks repeat while the selected enemy stays in range. Movement, dodges and special skills remain under player control."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Controls tour",
+          "body": "The tour pauses play and offers a walkthrough on the first Active outing. Finishing it in Active keeps your combat and travel settings."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Local quest departure",
+          "body": "Accepting a local quest adds it to the journal. A separate departure button lets you prepare in town first."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Opening dialogue",
+          "body": "A movement order could hide the opening conversation in the quest panel. The dialogue now opens when the hero reaches the quest giver."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Town and shop shortcuts",
+          "body": "Towns and Shop now use N and B. W and S no longer open menus or send the hero to a counter."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Mode-specific help",
+          "body": "How to play now opens with guidance for the campaign’s play mode instead of showing Chill instructions in every campaign."
+        }
+      ]
+    },
+    {
+      "version": "0.67.0",
+      "notes": [
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Unintended move orders",
+          "body": "Opening the upgrade list could switch travel modes and leave the hero guarding a pin. Using the controls over the world no longer sends a second click to the ground."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Space after Continue",
+          "body": "Space now pauses or resumes play after returning from the main menu, even when a button had keyboard focus."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Main quest navigation",
+          "body": "The header shows the distance and compass direction to the current objective. Direct travel follows the quest destination even when it lies behind the hero or off the road."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "NPC interactions",
+          "body": "Quest givers and merchants now respond to clicks and taps on their characters as well as their labels."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Quest header on phones",
+          "body": "The minimap, travel buttons and upgrade list now sit below the quest title, location and travel status."
+        }
+      ]
+    },
+    {
+      "version": "0.66.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Cloaks, bracers and leg armor",
+          "body": "Each has its own equipment slot and changes the hero’s appearance. These pieces support loot hunts, crafting, upgrades and saved loadouts."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Flexible equipment sets",
+          "body": "Alternate pieces let you complete a set while leaving a slot free for a class relic."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Backpack capacity",
+          "body": "The backpack holds twice as much gear. Sorting and filters apply across both pages. Held items fill the new space when you resume an older save."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Bulk storage",
+          "body": "Town chests can store spare gear in one action and show the last deposit. New Chill campaigns make storage trips automatically while keeping upgrades, locked items, pins and loadouts in the pack."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Fewer repeat offers",
+          "body": "Automatic exploration skips side quests you put off. Returning to the quest giver yourself reopens the offer."
+        }
+      ]
+    },
+    {
+      "version": "0.65.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Class equipment",
+          "body": "Class relics can trade attack speed for stronger long-range hits, redirect attacks across a group or spend shields to power spells."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Focused relic hunts",
+          "body": "Loot hunts can target individual class powers. Switching targets keeps your progress. The item rolls fresh stats and locks automatically."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Relic journal",
+          "body": "Class filters show skill requirements and suggested equipment pairings."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Build comparisons",
+          "body": "Gear advice and Idle account for changes to attack timing, skill cooldowns and defenses. The inspector flags skills turned off in Auto."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Exploration after retreat",
+          "body": "Heroes could keep searching cleared ground after avoiding a patrol. Once safe routes run out, a recovered hero can revisit a blocked trail suited to their level."
+        }
+      ]
+    },
+    {
+      "version": "0.64.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Gear recommendations",
+          "body": "Upgrade markers now account for mastery, skill branches, runes, combat tactics and equipment combinations. Each hero in a party gets a separate comparison."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Equipment tradeoffs",
+          "body": "Item comparisons show the main benefit and drawback of a swap. Expandable estimates cover damage, protection, recovery and shields. Close tradeoffs stay under player control."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Inactive stat bonuses",
+          "body": "Gear could earn credit for critical hits or life leech even when a trait disabled them. Comparisons now use the same stat limits as combat."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Automatic gear decisions",
+          "body": "Idle, chest suggestions and upgrade filters use the same build comparison as the inventory. Duplicate review now protects potential upgrades for either hero."
+        }
+      ]
+    },
+    {
+      "version": "0.63.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Automatic storage for spare gear",
+          "body": "The optional All spares rule moves surplus equipment to a town chest when space runs low. Upgrades for either hero, locked items, pinned finds and saved loadouts stay in the pack. Nothing is sold."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Upgrade protection",
+          "body": "Automatic storage now keeps potential upgrades in the pack even when the equipped item is locked."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Backpack overflow",
+          "body": "Equipping an item in an empty slot now moves waiting loot into the space it freed."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Class weapon drops",
+          "body": "Weapons without a preset class now match the hero who found them. Previously they always went to Vanguard. Class-specific weapons can still drop for other heroes."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Explore All routing",
+          "body": "Heroes could leave known paths unexplored near the end of a run. Explore All now checks those branches before continuing."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Village navigation",
+          "body": "Heroes could leave a village in the middle of a local errand. Automatic travel now lets them finish the visit first."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Character colors and portraits",
+          "body": "Arcanist hair colors now show under headwear. Conversations that lacked a character portrait now display one."
+        }
+      ]
+    },
+    {
+      "version": "0.62.5",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Main menu artwork",
+          "body": "The background matches the class of the hero in Continue. Saving a different campaign or switching party leaders changes the illustration when you return to the menu."
+        }
+      ]
+    },
+    {
+      "version": "0.62.4",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "One-click Idle",
+          "body": "The Idle button turns automation on or off without changing game speed. Its label shows whether automation is active."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Game speed",
+          "body": "Changing speed no longer turns off Idle. The upper-right controls now include ½× in every mode, and each save remembers the selected speed."
+        }
+      ]
+    },
+    {
+      "version": "0.62.3",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Class selection",
+          "body": "Class choices are permanent for the run. Existing heroes keep their current class, and companions keep the class chosen at recruitment."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Heroes panel",
+          "body": "Equipped skills and the active tactics preset replace the class switcher. Appearance, gear and skills remain editable."
+        }
+      ]
+    },
+    {
+      "version": "0.62.2",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Campaign gauntlet",
+          "body": "Connected rooms replace open-field fights. Each arena has its own layout, and clearing it opens the way forward and saves a checkpoint."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Interior navigation",
+          "body": "The gauntlet map shows accessible rooms and accepts movement markers. Manual orders and automatic travel respect the same locked gates."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Equipment preparation",
+          "body": "The gauntlet now supports shopping and forging between fights. Both services follow the campaign’s pause and automation settings."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Quest journal",
+          "body": "The journal keeps discoveries from the gauntlet alongside earlier decisions, so the story is still available after automatic play."
+        }
+      ]
+    },
+    {
+      "version": "0.62.1",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Campaign gauntlet",
+          "body": "Consecutive fights increase in difficulty and introduce enemy tactics that demand different positioning. Cleared stages stay cleared after defeat."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Victory summary",
+          "body": "Campaign results now pair combat, exploration and equipment statistics with a retrospective based on the party’s actual journey."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Heroes’ Guild",
+          "body": "Winning heroes gather in a shared hall with their gear and adventure records. They remain there after a campaign slot is deleted."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Ascension modes",
+          "body": "Ascension replaces same-character replay. Each run starts at the beginning with a fresh hero and adds combat rules that can be combined after victories."
+        }
+      ]
+    },
+    {
+      "version": "0.62.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Postgame combat trials",
+          "body": "Expedition enemies gain defenses that reward different fighting styles. Deeper combined trials reward builds that can counter several defenses at once."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Expedition risk",
+          "body": "Trial selection updates the risk rating before entry. Idle skips expeditions that exceed the saved limit."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Trial records",
+          "body": "The quest journal saves the best depth for each trial and combination across campaign replays."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Equipment inscriptions",
+          "body": "Trial progress unlocks control over which inscription appears on expedition gear. Other item properties still vary."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Expedition reward previews",
+          "body": "Some gear previews promised a higher rarity than the item could roll. Previews now distinguish guaranteed rarity from variable drops and hide previously claimed bonuses."
+        }
+      ]
+    },
+    {
+      "version": "0.61.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Movement transitions",
+          "body": "Heroes lean into acceleration, settle after landings and step sideways or backward while facing a target."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Footstep timing",
+          "body": "Footprints and sounds now follow the hero’s stride. Heavier equipment makes footfalls louder."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Reactive weather and terrain",
+          "body": "Wind sweeps through grass and treetops. Plants bend as heroes pass. Rain follows the weather, and rivers sound louder near the bank."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Music after boss fights",
+          "body": "The music could briefly switch to ordinary combat after a boss fight ended. It now fades back to exploration when no enemies remain."
+        }
+      ]
+    },
+    {
+      "version": "0.60.1",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Weapon techniques",
+          "body": "Weapon types can change the area a skill hits or reward alternating attacks. Switching back to standard attacks costs nothing."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Off-hand techniques",
+          "body": "Off-hand equipment lets you trade some shield strength or immediate healing for control or faster recovery through reactions."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Equipment comparisons and loadouts",
+          "body": "Comparisons show which techniques a swap changes. Saved loadouts restore your technique settings alongside equipment and skills."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Automatic targeting and tactics",
+          "body": "Auto counts targets inside the equipped skill’s attack area. Tactics warn when a single-target attack cannot meet a group rule."
+        }
+      ]
+    },
+    {
+      "version": "0.60.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Weapon illustrations",
+          "body": "Inventory icons now show the weapon’s shape and use the same materials as the equipped model."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Attack and recovery animations",
+          "body": "Weapon types have distinct windups, trails and follow-through. Equipment weight affects how heroes brace and come to a stop."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Regional landscapes",
+          "body": "Vegetation varies with terrain and nearby groves use different silhouettes, making stretches of wilderness easier to recognize."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Automatic targeting",
+          "body": "Heroes could look at a nearby enemy while attacking another. The active hero now looks toward the Auto target."
+        }
+      ]
+    },
+    {
+      "version": "0.59.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Auto target marker",
+          "body": "A gold marker follows the opponent selected by Auto. In group fights, a short label shows the active targeting rule."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Overlapping attack warnings",
+          "body": "The earliest threat at the hero’s position gets the strongest outline. Enemy support casts have separate indicators."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Shield and vulnerability indicators",
+          "body": "Shield icons show remaining protection and signal when it breaks. Timed enemy defenses show how long each opening lasts."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Projectile countdown",
+          "body": "Warnings used to count down to the end of a projectile’s flight. They now estimate when it will reach the hero’s current position."
+        }
+      ]
+    },
+    {
+      "version": "0.58.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Highest threat targeting",
+          "body": "Tactics presets can now weigh incoming attacks, enemy support and targets in reach when choosing whom to attack."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Dodging overlapping attacks",
+          "body": "Heroes check for a clear escape path and save movement skills when a short sidestep gives them enough time."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Interrupt timing",
+          "body": "Heroes can interrupt enemy support abilities and give urgent attacks priority when several enemies act at once."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Group skill conditions",
+          "body": "Auto combat could count enemies outside an attack’s area. Group rules now check which enemies the skill can hit."
+        }
+      ]
+    },
+    {
+      "version": "0.57.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Campaign generation",
+          "body": "New campaigns vary the connections between districts, giving automated exploration more ways to cover unfamiliar ground."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Regional art",
+          "body": "Terrain colors, vegetation and rock formations now vary within each region, making different stretches of the journey easier to recognize."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Exploration and equipment",
+          "body": "The map remembers landmarks and tracks where a change of equipment could reveal more terrain."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Moving targets",
+          "body": "Heroes could pursue an outdated position while an enemy was still in sight. They now remember its latest visible position."
+        }
+      ]
+    },
+    {
+      "version": "0.55.1",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Spoiler-free release notes",
+          "body": "The roadmap, feature catalog and release history now describe system changes without revealing story events, hidden content or specific outcomes."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Campaign completion during replay",
+          "body": "Repeat play could make the main story appear unfinished. The journal now distinguishes a completed campaign from the objectives of a replay."
+        }
+      ]
+    },
+    {
+      "version": "0.55.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Settlement development",
+          "body": "Local decisions now have lasting effects on settlement services and the surrounding world."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Interconnected quests",
+          "body": "Optional quests now respond to earlier decisions across different areas of the campaign."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "NPC relationships",
+          "body": "Recurring characters now retain relationship progress and respond to shared history across visits."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Settlement routines",
+          "body": "Daily activity now reflects local conditions and campaign progress without limiting access to services."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Regional commerce",
+          "body": "Regional shops now support changes in supply and retain purchase history between visits."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Save compatibility",
+          "body": "Existing campaigns can use the expanded settlement systems without repeating previously completed quests."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Campaign continuity",
+          "body": "Late-game encounters now account for additional decisions made during optional play."
+        }
+      ]
+    },
+    {
+      "version": "0.51.0",
+      "notes": [
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Chill mode interruptions",
+          "body": "New campaigns group routine decisions around progression milestones. Existing saves retain their pause settings."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Automatic dungeon travel",
+          "body": "Players can reserve dungeon prompts for higher-risk situations and important route decisions."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Automatic storage trips",
+          "body": "Optional storage rules move eligible duplicates into shared storage and preserve the current travel plan."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Repeated pursuit of lost enemies",
+          "body": "Heroes sometimes reversed course to chase the same lost target. They now resume their route more reliably."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Equipment progression",
+          "body": "Equipment can gain new properties through use. Progress persists in storage and across saves."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Equipment combinations",
+          "body": "Compatible components can interact across equipped items. Comparisons show how a swap affects active combinations."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Tactics in saved loadouts",
+          "body": "New equipment loadouts also save combat preferences. Older loadouts retain their existing tactic assignments."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Advanced traits",
+          "body": "Additional reversible traits expand the tradeoffs available to specialized builds."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Elite defenses",
+          "body": "Elite defenses now respond to combat patterns, giving players more reasons to vary their tactics."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Settlement discovery",
+          "body": "Exploration can reveal walkable settlements that remain marked on the map after discovery."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Regional environments",
+          "body": "Vegetation and architecture vary by region while preserving existing navigation routes."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Weather and exploration",
+          "body": "Weather can influence discovery during exploration without changing how obstacles block visibility."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Character animation",
+          "body": "Movement and combat posture now respond to equipment and nearby threats without changing attack timing."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Combat indicators",
+          "body": "Clearer defense indicators and attack warnings make crowded battles easier to follow."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Regional shops",
+          "body": "Merchants carry regional equipment and retain purchase history across visits and saves."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Linked quests",
+          "body": "Local assignments can now build on earlier quest progress across multiple visits."
+        }
+      ]
+    },
+    {
+      "version": "0.47.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Progression pause options",
+          "body": "Players can limit automatic training interruptions to important milestones or accumulated upgrades."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Adaptive graphics",
+          "body": "Automatic graphics settings reduce detail during sustained slowdowns and restore it when performance recovers."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Touch orders during camera movement",
+          "body": "Camera movement could shift the destination of a tap. Orders now use the original point of contact."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Regional environments",
+          "body": "Regional landmarks and dungeon entrances now vary with the surrounding landscape."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Combat effect visibility",
+          "body": "Attack warnings remain visible when multiple effects overlap during combat."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Adaptive music and ambience",
+          "body": "Music varies across the campaign and environmental sound responds to terrain and movement."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Music memory use",
+          "body": "Inactive music previously stayed loaded throughout play. Transitions now release unused audio while preserving timing."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Shared storage transfers",
+          "body": "Bulk transfers could overlook held items or move useful party equipment. They now check both heroes and overflow storage."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Performance diagnostics",
+          "body": "Optional local diagnostics report rendering performance and touch responsiveness without transmitting measurements."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "On-demand audio loading",
+          "body": "The web version loads audio as needed. The offline edition still includes all recordings."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Overlapping controls",
+          "body": "Interface elements could intercept travel controls. Controls and warnings now remain accessible when the view is crowded."
+        }
+      ]
+    },
+    {
+      "version": "0.46.0",
+      "notes": [
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Persistent NPC memory",
+          "body": "Characters remember earlier conversations across saves and respond to decisions during later visits."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Authored dungeon content",
+          "body": "Campaign dungeons now support more branching routes and persistent outcomes."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Cinematic replay",
+          "body": "Scenes reflect campaign progress and account for out-of-order exploration. Idle mode saves unlocked scenes for later viewing."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Adaptive soundtrack and environmental audio",
+          "body": "The soundtrack now covers more campaign situations. Movement and nearby activity influence environmental audio."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "NPC routines",
+          "body": "Settlement activity now reflects the different professions of local residents."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Combat readability",
+          "body": "Updated visual cues make defensive states and environmental hazards easier to distinguish."
+        },
+        {
+          "tag": "New feature",
+          "style": "new",
+          "title": "Graphics quality settings",
+          "body": "Players can adjust rendering quality without reducing the clarity of combat indicators or text."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Crowd rendering",
+          "body": "Rendering repeated character models together reduces the cost of displaying crowded encounters."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Overlapping hit flashes",
+          "body": "Simultaneous effects could obscure attack warnings. Reduced flashes preserve visibility during crowded encounters."
+        },
+        {
+          "tag": "Bug fix",
+          "style": "fix",
+          "title": "Basic attack icons",
+          "body": "Basic attacks used inconsistent icons across menus. Skill, tactics and action controls now use matching icons."
+        },
+        {
+          "tag": "Updated feature",
+          "style": "updated",
+          "title": "Roadmap and patch history",
+          "body": "The roadmap now groups changes by feature and includes previous release notes."
+        }
+      ]
+    },
+    {
+      "version": "0.45.0",
+      "notes": [
+        {
+          "title": "Character and environment art",
+          "body": "Updated character art and movement improve class recognition. Foreground objects fade when they obstruct the hero."
+        },
+        {
+          "title": "Combat warning visibility",
+          "body": "Impact effects could cover incoming attack warnings. Warnings now remain visible above them."
+        },
+        {
+          "title": "Campaign continuity",
+          "body": "Earlier campaign decisions can influence late-game encounters without blocking progress for other play styles."
+        }
+      ]
+    }
+  ]
+}

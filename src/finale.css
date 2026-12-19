@@ -1,0 +1,49 @@
+#panel.finished{width:min(870px,96vw)}
+.laurels,.hallProfile{color:#e8e3ed;font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.laurels .chapterEnding{margin:0 0 15px;width:100%;max-width:none}
+.laurels .honour,.ascentRibbon{color:#ffcf81;text-transform:uppercase;font-size:14px;font-weight:800;letter-spacing:2px}
+.laurels h3,.laurels h4{color:#ffedc9;margin:4px 0;font-size:clamp(22px,3vw,30px)}
+.laurels h4{font-size:19px}
+.laurels p,.hallProfile p{margin:8px 0 16px}
+.laurels .champions,.hallBio,.laurelHero,#guildHall .hallRoll{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.laurels .champions{border-block:1px solid #735858;padding:13px 0;margin:14px 0}
+.laurelHero{flex:1;min-width:min(190px,100%);flex-wrap:nowrap}
+.laurelHero .classFace{width:54px;height:54px;flex-shrink:0}
+.laurelHero small,.statTiles small{display:block;font-size:14px;line-height:1.35;color:#cbc9d6}
+.statTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.statTiles>div{background:#17162499;padding:11px 14px;border-radius:5px}
+.statTiles b{color:#a6e3d9;font-size:19px;font-variant-numeric:tabular-nums}
+.splitTime{color:#ceced6;font-size:14px}
+.nextAct{border:1px solid #d6a968;border-radius:9px;aspect-ratio:2.6;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,#121b32a6,transparent 65%),url('@dawn') center/cover;padding:0 6%;margin:20px 0;color:#ffedbd}
+.nextAct b{font-size:clamp(25px,5vw,55px);line-height:1.2}
+.nextAct span{font-size:clamp(13px,2.3vw,20px);font-weight:bold;color:#f7cd90;letter-spacing:1px}
+#guildHall{margin:auto;width:min(970px,96vw);max-height:94dvh;padding:0;overflow-y:auto;overscroll-behavior:contain;border:2px solid #c6985e;border-radius:12px;color:#ffebc7;background:linear-gradient(150deg,#393046,#1e1c2b 60%)}
+#guildHall::backdrop{background:#0b0d1dee;backdrop-filter:blur(4px)}
+#guildHall header{position:sticky;top:0;inset-inline:auto;display:flex;width:100%;height:auto;pointer-events:auto;align-items:center;justify-content:space-between;background:#211d2f;padding:12px 18px;z-index:2;border-bottom:1px solid #705953}
+#guildHall h2{margin:0;font-size:clamp(17px,3vw,26px)}
+.hallScene{width:100%;aspect-ratio:1.79;max-height:52dvh;position:relative;overflow:hidden}
+.hallScene canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;cursor:pointer;object-fit:contain}
+.hallHint{text-align:center;font-size:15px;margin:12px;color:#e3d5cc}
+.hallRoll{justify-content:center;padding:0 12px 8px}
+.hallRoll button[aria-pressed=true]{border-color:#eac483;color:#ffdc8a;background:#58383a}
+.hallProfile{padding:14px 24px}
+.hallProfile:empty{display:none}
+.hallProfile summary{color:#ffda99;cursor:pointer;padding-block:8px}
+.ascentRibbon{background:#231d32ed;border-radius:6px;margin-bottom:6px;padding:7px 14px;text-align:center}
+#opening .ascPanel{width:min(740px,95vw)}
+.ascPanel p{line-height:1.5}
+.modeCards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modeCards .entryBtn{text-align:left;justify-content:flex-start}
+.modeCards b,.modeCards small{display:block}
+.modeCards small{font-size:14px;margin-top:6px;line-height:1.35;font-weight:500}
+.modeCards button:disabled{opacity:.58;cursor:default}
+@media(max-width:580px){
+.statTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.statTiles>div{padding:8px}
+.modeCards{grid-template-columns:1fr}
+#guildHall header,.hallProfile{padding:10px}
+#guildHall header .btn{font-size:14px;padding:6px 9px}
+.hallScene{aspect-ratio:1.51}
+.laurels p{font-size:15px}
+}
+

@@ -1,0 +1,36 @@
+#crossing{margin:auto;width:min(905px,94vw,112dvh);max-width:none;max-height:94dvh;overflow:auto;padding:0;color:#eee4d4;background:#171724;border:1px solid #bf9562;border-radius:10px;box-shadow:0 20px 80px #050412ef;text-align:center;line-height:1.4}
+#crossing::backdrop{background:#0b0a16db;backdrop-filter:blur(4px)}
+.filmBox{position:relative;overflow:hidden;background:radial-gradient(ellipse at top,#423041 0%,#1d1c2a 65%,#151521)}
+.filmArt{position:relative;width:100%;aspect-ratio:3.04;background-image:url('@riverScene');background-size:100% 404%;overflow:hidden;animation:ferryIn .85s ease-out}
+.film0{background-position:center .2%}.film1{background-position:center 33.4%}.film2{background-position:center 66.6%}.film3{background-position:center 99.8%}
+.filmArt:after,.beam{content:"";position:absolute;inset:0;background:linear-gradient(transparent 84%,#201e2d 100%)}
+.filmArt i{position:absolute;background:#fff6bd;border-radius:50%;box-shadow:0 0 6px 1px #ffc470;width:2px;height:2px;bottom:8%;left:var(--x);animation:ferryGlow 7s linear var(--delay) infinite;opacity:0}
+.beam{background:radial-gradient(ellipse at 50% 65%,#ffb94436,transparent 60%);animation:ferryLight 3.6s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes ferryGlow{0%{opacity:0}40%{opacity:.9}100%{opacity:0;transform:translate(22px,-16vh)}}
+@keyframes ferryLight{from{opacity:.08}to{opacity:.9}}
+@keyframes ferryIn{from{opacity:0}to{opacity:1}}
+.filmScript{max-width:690px;margin:auto;padding:clamp(8px,2vh,21px) 26px 24px;font-size:clamp(15px,1.9vh,18px)}
+.filmKicker,.filmVoice{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#f0c486;font-weight:800}
+.filmVoice{color:#8eddd6;font-size:12px;letter-spacing:1px}
+#filmTitle{margin:4px 0 15px;font:normal clamp(33px,5.2vh,51px)/1 var(--cap);color:#fff3d7;letter-spacing:0}
+.filmScript p{margin:10px auto;color:#d1ccdc;line-height:1.45}
+.filmScript .filmLine{margin-top:5px;font:italic 1.16em/1.35 Georgia,serif;color:#fff4de}
+.filmTask{color:#f6d191;font-weight:750}
+.filmControls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px auto 0}
+#crossing .entryBtn{border:1px solid #d6ad74;padding:10px 23px;min-height:42px;color:#291927;background:#f3c47f;border-radius:7px;font-size:16px;font-weight:850}
+#crossing .entryBtn[data-hold],#crossing .entryBtn[data-signal="1"]{color:#c8f8f4;border-color:#7dbbbf;background:#23404b}
+#crossing .entryBtn:hover{filter:brightness(1.17)}
+#crossing button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.filmProgress{position:absolute;left:0;bottom:0;right:0;height:3px;background:#ebc38a;transform-origin:left}
+.voyageCard{margin:4px 0 14px;padding:15px 18px;background:linear-gradient(117deg,#332935,#1c2432);border:1px solid #846649;border-radius:8px;line-height:1.42}
+.voyageCard h3{margin:6px 0 0;color:#ffdc9d;font:normal 30px/1 var(--cap)}
+.voyageCard p{margin:6px 0 8px;color:#e4dce3}
+.voyageCard strong,.voyageCard small{display:block;color:#94e1db}
+.voyageCard small{color:#e1bd87;margin-top:4px}
+.voyageArchive{margin:10px 0 0;border-top:1px solid #ebc38a36}
+.voyageArchive summary{cursor:pointer;padding:10px 0 0;color:#f2d299;font-weight:bold}
+.voyageArchive div{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.voyageArchive ul{margin:10px 0 0;padding-left:18px;color:#e3dce3}
+.voyageArchive li+li{margin-top:6px}
+@media(max-height:700px),(max-width:580px){.filmScript{font-size:14px;padding:10px 15px 15px}.filmControls{margin-top:11px;gap:7px}#filmTitle{font-size:32px;margin:4px 0 10px}#crossing .entryBtn{padding:8px 14px;font-size:14px}.filmScript p{margin:6px auto}.filmKicker{letter-spacing:1px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.filmArt,.filmArt i,.beam{animation:none}}

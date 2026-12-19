@@ -1,0 +1,58 @@
+const assert=require('node:assert/strict')
+module.exports=async(p,snap)=>{
+ p.setDefaultTimeout(16000)
+ const G=await import('./src/game.js')
+ const {relics,stamp}=await import('./src/loot.js')
+ const {callings}=await import('./src/callings.js')
+ const l=s=>p.locator(s)
+ const click=(act,scope='#panel')=>l(scope+' [data-act="'+act+'"]:visible').first().click()
+ const load=async()=>{await p.reload();await l('#heroName').waitFor();await p.evaluate(()=>document.fonts.ready)}
+ const check=async()=>assert(await l('#panel .inner, #panel.inner').first().evaluate(el=>el.scrollWidth-el.clientWidth<=2))
+ await p.addInitScript(()=>{if(sessionStorage.smart){localStorage.setItem('chillquest.campaign.v3',sessionStorage.smart);delete sessionStorage.smart}})
+ for (const [i,kind] of callings.entries()){
+  const g=G.fresh(kind,71)
+  const foreign=kind==='vanguard'?'comet':'embers'
+  g.level=8;g.huntPoints=14;g.hunt={slot:0,kind:relics[foreign][4],focus:foreign}
+  g.focusProgress={[foreign]:1}
+  g.userPaused=true;g.sound=false;g.musicLevel=0;g.voiceLevel=0
+  g.storage.push(stamp(G.item(g,0,3),foreign))
+  G.recalc(g)
+  await p.setViewportSize(i%2?{width:375,height:812}:{width:1366,height:830})
+  await p.evaluate(g=>sessionStorage.smart=JSON.stringify(g),g)
+  await load()
+  await p.keyboard.press('i')
+  await click('hunt')
+  assert.equal(await l('[data-act=huntClass]').count(),0)
+  assert.match(await l('.huntSteps').innerText(),new RegExp(kind,'i'))
+  assert.match(await l('.huntBar').innerText(),/14 *\/ *20/)
+  await check()
+  assert(await l('[data-act=huntSlot][data-id="0"] img').evaluate(img=>img.complete && img.naturalWidth>0))
+  if(i===1)await snap('../tmp/smartHunt87')
+  await click('relicBook','.huntSteps')
+  const keys=Object.entries(relics).filter(([k,a])=>a[4]===kind)
+  const titles=await l('.keeperList h3').allTextContents()
+  assert.deepEqual(titles,keys.map(([,a])=>a[0]))
+  await check()
+  if(i===2)await snap('../tmp/smartBook87')
+  const last=l('.keeperList [data-act=focusRelic]:enabled').last()
+  const key=Object.keys(relics)[Number(await last.getAttribute('data-id'))]
+  await last.click()
+  assert((await l('.huntBar').innerText()).includes(relics[key][0]))
+  await l('[data-act=huntSlot][data-id="5"]').click()
+  await click('huntStart')
+  await l('#panel.bag').waitFor()
+  await p.keyboard.press('Escape')
+  await p.setViewportSize({width:1366,height:830})
+  await l('#logo').click()
+  await l('#opening').waitFor()
+  const save=await p.evaluate(()=>JSON.parse(localStorage.getItem('chillquest.campaign.v3')))
+  assert.deepEqual(save.hunt,{kind,slot:5})
+  assert.equal(save.huntPoints,14)
+  assert.equal(save.storage.at(-1).relic,foreign)
+  await load()
+  await p.keyboard.press('i')
+  await click('hunt')
+  assert(await l('[data-act=huntStart]').isDisabled())
+  console.log('PASS',kind,'legacy focus, eligible powers, slot targeting, points, chest and reload')
+ }
+}

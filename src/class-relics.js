@@ -1,0 +1,263 @@
+// Stable keys are stored in saves, imprints and hunt progress. Each power belongs
+// to one physical slot. Its skill requirement is shared by the inspector and Idle.
+const entries = {
+  farpine: [
+    'Farpine',
+    0,
+    'boss',
+    'ranger',
+    0,
+    'leaves',
+    'Basic shots take 18% longer. From 4 m or farther they hit 50% harder.',
+  ],
+  swiftwing: [
+    'Swiftwing',
+    0,
+    'crowd',
+    'ranger',
+    0,
+    'teal',
+    'Basic shots lose 15% damage and trade line piercing for two side arrows. Each hits a different nearby foe for 45% attack. Twin fangs adds a third arrow.',
+  ],
+  quill: [
+    'Bitter Quills',
+    6,
+    'crowd',
+    'ranger',
+    0,
+    'leaves',
+    'Every third basic shot poisons its target twice. Piercing and side arrows poison once.',
+  ],
+  recoil: [
+    'Harefoot',
+    3,
+    'movement',
+    'ranger',
+    0,
+    'silver',
+    'Every third basic shot chills the target and pushes a nearby ordinary foe away from you.',
+  ],
+  tripwire: [
+    'Copper Snare',
+    4,
+    'crowd',
+    'ranger',
+    1,
+    'bronze',
+    'Cinder Trap loses 15% direct damage and cuts each survivor twice. Thunderbolt can consume the cuts.',
+  ],
+  sparkpin: [
+    'Storm Shuttle',
+    2,
+    'recovery',
+    'ranger',
+    2,
+    'azure',
+    'If Thunderbolt hits a poisoned foe, recover 2 seconds of Cinder Trap once per cast.',
+  ],
+  hedgerow: [
+    'Hedgecoat',
+    1,
+    'defense',
+    'ranger',
+    4,
+    'hide',
+    'Bramble Cloak shields for 20% less. It pushes ordinary foes within 4 m away after poisoning them.',
+  ],
+  windlass: [
+    'Windlass',
+    7,
+    'sustain',
+    'ranger',
+    3,
+    'dawn',
+    'Trail Balm gives up one third of its immediate healing to ready a basic shot and double attack speed for 2 seconds.',
+  ],
+
+  harrow: [
+    'Harrow',
+    0,
+    'crowd',
+    'reaver',
+    0,
+    'blood',
+    'Reap cleaves and heals every second swing instead of every third. Its primary hit deals 15% less damage.',
+  ],
+  due: [
+    'Last Due',
+    0,
+    'boss',
+    'reaver',
+    0,
+    'void',
+    'Every third Reap trades its cleave and healing for a void hit on the target worth 45% attack per cut, up to three.',
+  ],
+  razors: [
+    'Razor Wraps',
+    6,
+    'boss',
+    'reaver',
+    0,
+    'bone',
+    'Reap cuts its primary target once per swing. Its cleave cuts every other victim once.',
+  ],
+  gaff: [
+    'The Gaff',
+    4,
+    'crowd',
+    'reaver',
+    2,
+    'steel',
+    'Blood Chain pulls ordinary survivors toward you. Gain half the usual shield per hit.',
+  ],
+  kiln: [
+    'Kilnheart',
+    1,
+    'defense',
+    'reaver',
+    1,
+    'flame',
+    'Grave Pyre spends half your current shield to deal 50% more direct damage. Without a shield it casts normally.',
+  ],
+  marrow: [
+    'Marrow Seal',
+    2,
+    'sustain',
+    'reaver',
+    3,
+    'blood',
+    'Feast gives up its extra healing from nearby bleeding foes. Gain a shield worth 6% max health per bleeding foe instead, up to 24% for 5 seconds.',
+  ],
+  dirge: [
+    'Dirge Mantle',
+    8,
+    'recovery',
+    'reaver',
+    4,
+    'plum',
+    'Bone Cage reduces Feast’s remaining cooldown by 1 second per nearby bleeding foe, up to 4 seconds.',
+  ],
+  funeral: [
+    'Funeral Wick',
+    9,
+    'boss',
+    'reaver',
+    2,
+    'ash',
+    'Blood Chain deals 30% more direct damage to sealed targets before triggering Collapse.',
+  ],
+
+  rampart: [
+    'Rampart',
+    1,
+    'defense',
+    'vanguard',
+    4,
+    'steel',
+    'Frost Ward banks the first absorbed hit. Your next basic attack spends it for a frost strike worth 90% attack and chills the target.',
+  ],
+  tinder: [
+    'Firebrand',
+    6,
+    'crowd',
+    'vanguard',
+    1,
+    'flame',
+    'Ember Nova hits chilled foes 40% harder and leaves a void seal on each survivor.',
+  ],
+  astral: [
+    'Evenstar',
+    0,
+    'boss',
+    'arcanist',
+    0,
+    'plum',
+    'Every third Arc Dart trades its damage bonus for a void seal and recovers 1 second of both attack spells.',
+  ],
+  refraction: [
+    'Prism Cuffs',
+    6,
+    'crowd',
+    'arcanist',
+    2,
+    'frost',
+    'Storm Ray deals 15% less direct damage. It chills each survivor and cuts 1 second from Starfall once per cast.',
+  ],
+  thawlight: [
+    'Thawlight',
+    9,
+    'sustain',
+    'arcanist',
+    1,
+    'dawn',
+    'Starfall grants a shield worth 5% max health per chilled foe hit, up to 15% for 4 seconds. Shatter still works.',
+  ],
+}
+export const classRelics = Object.fromEntries(
+  Object.entries(entries).map(([key, [name, slot, tag, kind, , , text]]) => [
+    key,
+    [name, slot, tag, text, kind],
+  ]),
+)
+export const classMetalFor = (key) => entries[key]?.[5]
+export const needsSkill = (key) => entries[key]?.[4]
+export const partnersFor = {
+  embers: ['tinder'],
+  glass: ['bloodthorn'],
+  bell: ['rampart'],
+  stormcaller: ['glass'],
+  bloodthorn: ['glass'],
+  anvil: ['rampart'],
+  comet: ['refraction'],
+  lens: ['astral'],
+  silk: ['hoarfrost'],
+  mist: ['astral'],
+  hoarfrost: ['thawlight'],
+  farpine: ['recoil', 'hedgerow'],
+  swiftwing: ['quill'],
+  quill: ['swiftwing', 'sparkpin'],
+  recoil: ['farpine'],
+  sparkpin: ['quill', 'tripwire'],
+  tripwire: ['sparkpin'],
+  hedgerow: ['farpine'],
+  windlass: ['quill'],
+  harrow: ['razors', 'gaff'],
+  due: ['razors'],
+  razors: ['due', 'harrow'],
+  gaff: ['harrow', 'kiln'],
+  kiln: ['marrow', 'gaff'],
+  marrow: ['kiln', 'dirge'],
+  dirge: ['marrow'],
+  funeral: ['kiln'],
+  rampart: ['tinder'],
+  tinder: ['rampart'],
+  astral: ['refraction'],
+  refraction: ['thawlight'],
+  thawlight: ['refraction'],
+}
+export function missingSkills(g, key) {
+  const main =
+    needsSkill(key) ??
+    { embers: 1, glass: 2, bell: 0, stormcaller: 2, anvil: 4, comet: 1, lens: 2, silk: 4, mist: 0 }[key]
+  if (main == null) return []
+  const ids = key === 'sparkpin' ? [2, 1] : key === 'dirge' ? [4, 3] : [main]
+  return ids.filter(
+    (i) => !g.build[i]?.known || (!g.manual && g.plans?.[g.combatPlan ?? g.tactic]?.rules?.[i] === 'off'),
+  )
+}
+export const hasClassPower = (g, key) => {
+  const spec = entries[key]
+  if (!spec || spec[3] !== g.archetype) return false
+  const slot = spec[1]
+  return g.gear[slot]?.relic === key || (slot === 2 && g.gear[10]?.relic === key)
+}
+export const imprintMark = {
+  quill: 'venom',
+  recoil: 'chill',
+  tripwire: 'bleed',
+  razors: 'bleed',
+  astral: 'void',
+  refraction: 'chill',
+  rampart: 'chill',
+  tinder: 'void',
+}

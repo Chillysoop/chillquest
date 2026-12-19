@@ -1,0 +1,354 @@
+/* In-line terms retain the color, size and line height of the sentence. */
+.cqWord {
+  cursor: help;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline dotted #b3d9e592;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: auto;
+  touch-action: manipulation;
+}
+.cqWord[role='button'] {
+  pointer-events: auto;
+}
+.cqWord[data-show],
+.cqWord:focus-visible {
+  color: #b5f9ee;
+  background: #57587757;
+  border-radius: 2px;
+  text-decoration-color: currentColor;
+}
+.cqWord:focus-visible {
+  outline: 2px solid #b5f9ee;
+  outline-offset: 2px;
+}
+#cqDefinition {
+  position: fixed;
+  z-index: 150;
+  pointer-events: none;
+  width: min(294px, calc(100vw - 18px));
+  padding: 12px 15px;
+  line-height: 1.45;
+  color: #f1eadf;
+  border-radius: 8px;
+  background: linear-gradient(#27273c, #191a2a);
+  border: 1px solid #ad966e;
+  box-shadow:
+    0 0 0 2px #131222,
+    0 9px 30px #08081299;
+  font:
+    700 15px/1.42 Nunito,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+#cqDefinition strong {
+  display: block;
+  color: #ffda83;
+  font: 24px/1.1 var(--cap);
+  margin-bottom: 4px;
+}
+#panel .cqBookButton {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #ffe09c;
+  background: #3a3446;
+  border: 1.5px solid #77664f;
+  border-radius: 5px;
+  min-width: 34px;
+  min-height: 34px;
+  font:
+    800 14px/1 Nunito,
+    sans-serif;
+  padding: 4px 10px;
+  flex-shrink: 0;
+}
+#panel .wallet + .cqBookButton {
+  margin-left: 3px;
+}
+#panel .cqBookButton + .dismiss {
+  margin-left: 0;
+  flex-shrink: 0;
+}
+#panel .cqBookButton svg {
+  width: 19px;
+  height: 19px;
+}
+#panel .cqBookButton:hover,
+#cqGlossary button:hover {
+  color: #ffeba1;
+  border-color: #efc880;
+}
+#cqGlossary {
+  --muted: #bbb9d1;
+  --line: #464256;
+  width: min(774px, 94vw);
+  height: min(690px, 90dvh);
+  max-width: calc(100vw - 14px);
+  max-height: calc(100dvh - 18px);
+  margin: auto;
+  border: 2px solid #bf975d;
+  border-radius: 10px;
+  background: linear-gradient(140deg, #302c40, #1e1e30 56%);
+  padding: 0;
+  color: #f5ebdc;
+  font:
+    700 16px/1.45 Nunito,
+    sans-serif;
+  box-shadow:
+    0 0 0 3px #161524,
+    0 12px 70px #080a16c9;
+  overflow: hidden;
+  user-select: text;
+}
+#cqGlossary[open] {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+#cqGlossary::backdrop {
+  background: #0b0b1dc9;
+  backdrop-filter: blur(3px);
+}
+#cqGlossary .cqTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-bottom: 2px solid #765e45;
+  background: linear-gradient(#3d384e, #282637);
+}
+#cqGlossary .cqTitle svg {
+  width: 30px;
+  height: 30px;
+  color: #ffda78;
+}
+#cqGlossary h2 {
+  font: 36px/1 var(--cap);
+  text-shadow: 0 2px #151326;
+  margin: 0;
+}
+#cqGlossary .cqClose {
+  margin-left: auto;
+  font:
+    800 24px/1 Nunito,
+    sans-serif;
+  border-radius: 5px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding-bottom: 3px;
+  background: #40394c;
+  border: 1.5px solid #786982;
+}
+#cqGlossary .cqTools {
+  padding: 17px 21px 13px;
+  border-bottom: 1px solid var(--line);
+}
+#cqGlossary .cqSearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  border-radius: 6px;
+  background: #181827;
+  color: var(--muted);
+  border: 1px solid #58516b;
+}
+#cqGlossary .cqSearch:focus-within {
+  border-color: #ebbd73;
+  box-shadow: 0 0 0 1px #ebbd732f;
+}
+#cqGlossary .cqSearch svg {
+  width: 20px;
+  height: 20px;
+}
+#cqGlossary input {
+  width: 100%;
+  min-width: 0;
+  background: none;
+  border: none;
+  padding: 10px 0;
+  outline: none;
+  font: inherit;
+  color: inherit;
+  box-shadow: none;
+  color: #ffefcf;
+  user-select: text;
+}
+#cqGlossary input::placeholder {
+  color: #aaa5c1;
+}
+#cqGlossary .cqTabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+#cqGlossary .cqTabs button {
+  flex: 1 0 auto;
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 1px solid #514d65;
+  border-radius: 5px;
+  font:
+    800 14px/1.2 Nunito,
+    sans-serif;
+  color: #dbd7e8;
+  background: #353149;
+}
+#cqGlossary .cqTabs button[aria-pressed='true'] {
+  color: #352216;
+  background: #f6ca72;
+  border-color: #ffe8b2;
+}
+#cqRows {
+  padding: 0 22px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #766a82 #201e31;
+  overscroll-behavior: contain;
+  outline-offset: -3px;
+}
+#cqRows:focus-visible {
+  outline: 1px dotted var(--muted);
+}
+#cqRows dl {
+  margin: 0;
+}
+#cqRows dl > div {
+  display: grid;
+  grid-template-columns: minmax(148px, 26%) minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 15px 1px;
+}
+#cqRows dl > div + div {
+  border-top: 1px solid var(--line);
+}
+#cqRows dt {
+  font-weight: 800;
+  color: #ffdf9b;
+}
+#cqRows dd {
+  margin: 0;
+  color: #eeebf5;
+}
+#cqRows .cqEmpty {
+  text-align: center;
+  line-height: 1.6;
+  margin: 10% 0;
+  color: var(--muted);
+}
+#cqGlossary .cqEnd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  padding: 12px 22px;
+  color: var(--muted);
+  font-size: 14px;
+  background: #1b1a2c;
+}
+#cqGlossary .cqEnd span:first-child {
+  white-space: nowrap;
+  color: #a7e6db;
+}
+@media (max-width: 760px) {
+  #panel .cqBookButton {
+    min-width: 30px;
+    width: 30px;
+    min-height: 30px;
+    padding: 3px;
+  }
+  #panel .cqBookButton span {
+    display: none;
+  }
+  #panel .wallet + .cqBookButton {
+    margin-left: 0;
+  }
+}
+@media (max-width: 540px) {
+  #cqGlossary {
+    width: 95vw;
+    height: 94dvh;
+  }
+  #cqGlossary .cqTitle {
+    padding: 10px 13px;
+  }
+  #cqGlossary h2 {
+    font-size: 30px;
+  }
+  #cqGlossary .cqTools {
+    padding: 12px;
+  }
+  #cqGlossary .cqTabs {
+    gap: 5px;
+    margin-top: 10px;
+  }
+  #cqGlossary .cqTabs button {
+    min-height: 34px;
+    padding: 5px 8px;
+  }
+  #cqRows {
+    padding: 0 14px;
+  }
+  #cqRows dl > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 13px 0;
+  }
+  #cqGlossary .cqEnd {
+    padding: 9px 12px;
+    font-size: 13px;
+    gap: 10px;
+  }
+  #cqGlossary .cqEnd span:last-child {
+    text-align: right;
+  }
+}
+@media (max-width: 425px) {
+  #panel .topline:has(.wallet) {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  #panel .topline:has(.wallet) > div:first-child {
+    font-size: 24px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #panel .topline:has(.wallet) > div:first-child .ico {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-width: 374px) {
+  #panel .topline:has(.wallet) > div:first-child .ico {
+    display: none;
+  }
+}
+@media (max-height: 525px) {
+  #cqGlossary .cqTitle {
+    padding: 6px 13px;
+  }
+  #cqGlossary .cqTools {
+    padding: 8px 12px;
+  }
+  #cqGlossary .cqTabs {
+    margin-top: 7px;
+    gap: 5px;
+  }
+  #cqGlossary .cqTabs button {
+    padding: 4px 8px;
+  }
+  #cqGlossary .cqEnd {
+    display: none;
+  }
+  #cqGlossary input {
+    padding: 5px 0;
+  }
+}

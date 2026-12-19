@@ -1,0 +1,111 @@
+const assert = require('node:assert/strict')
+module.exports = async (p, snap) => {
+  const G = await import('./src/game.js')
+  const A = await import('./src/atlas.js')
+  Math.random = A.seeded(46)
+  const g = G.fresh()
+  let last
+  for (let i = 0; i < 70000 && g.phase !== 'dead'; i++) {
+    if (g.phase === 'fight' && i % 40 === 0) last = JSON.stringify(g)
+    G.step(g, 0.025)
+  }
+  assert.equal(g.phase, 'dead')
+  await p.addInitScript(() => {
+    if (sessionStorage.scene) {
+      localStorage.setItem('chillquest.campaign.v3', sessionStorage.scene)
+      delete sessionStorage.scene
+    }
+  })
+  const load = async (s) => {
+    await p.evaluate((s) => (sessionStorage.scene = s), s)
+    await p.reload()
+  }
+  const state = () => p.evaluate(() => JSON.parse(localStorage.getItem('chillquest.campaign.v3')))
+  const panel = p.locator('#panel')
+  const shown = async (name) => p.locator('#panel.' + name + ':visible').waitFor({ timeout: 8500 })
+  const click = async (act, id) =>
+    panel
+      .locator('[data-act="' + act + '"]' + (id == null ? '' : '[data-id="' + id + '"]'))
+      .first()
+      .click({ timeout: 4500 })
+  const fit = async () =>
+    assert(await panel.locator('.inner').evaluate((el) => el.scrollWidth <= el.clientWidth + 2), 'Overflow')
+  await load(last)
+  await shown('result')
+  assert.equal((await state()).phase, 'dead')
+  await snap('regroup16')
+  await fit()
+  const start = await state()
+  assert(start.points > 0)
+  await p.reload()
+  await shown('result')
+  await click('bag')
+  await shown('bag')
+  await fit()
+  const id = await panel.locator('[data-act="equip"]').getAttribute('data-id')
+  await click('equip')
+  const worn = await state()
+  assert(worn.gear.some((it) => it.id === start.bag[id].id))
+  assert.equal(worn.hero.hp, 0)
+  await p.keyboard.press('Escape')
+  await shown('result')
+  await click('talents')
+  await shown('talents')
+  await click('inspect', 3)
+  await click('learn', 0)
+  const ready = await state()
+  assert.equal(ready.points, start.points - 1)
+  assert.equal(ready.hero.hp, 0)
+  assert.equal(ready.stats.atk, worn.stats.atk + 2)
+  assert.equal(ready.stats.hp, worn.stats.hp + 6)
+  await fit()
+  await snap('training16')
+  await click('dismiss')
+  await shown('result')
+  await click('traits')
+  await click('trait', 0)
+  await click('dismiss')
+  assert.equal((await state()).traits[0], 0)
+  await shown('result')
+  await p.reload()
+  await shown('result')
+  assert.equal((await state()).phase, 'dead')
+  assert.equal((await state()).points, start.points - 1)
+  for (let width of [390, 320]) {
+    await p.setViewportSize({ width, height: 760 })
+    await fit()
+    await snap('regroup16-' + width)
+    await click('talents')
+    await fit()
+    await snap('training16-' + width)
+    await click('dismiss')
+  }
+  await click('retry')
+  const retry = await state()
+  assert(retry.hero.hp > 0 && retry.phase === 'walk' && retry.downs === 1)
+  assert(retry.build[3].known && retry.gear.some((it) => it.id === start.bag[id].id))
+  console.log('PASS real defeat, upgrade from pack, talent, trait, reload, player retry and mobile')
+  const team = G.fresh('arcanist')
+  team.level = 10
+  team.points = 9
+  team.phase = 'win'
+  G.advance(team)
+  assert(G.recruit(team, 'vanguard'))
+  team.phase = 'dead'
+  team.hero.hp = team.partner.hero.hp = 0
+  await load(JSON.stringify(team))
+  await shown('result')
+  await fit()
+  await click('swap')
+  assert.equal((await state()).heroName, 'Ash')
+  await click('talents')
+  await click('learn', 1)
+  await click('dismiss')
+  assert.equal((await state()).points, 8)
+  await click('swap')
+  await click('retry')
+  const duo = await state()
+  assert.equal(duo.partner.points, 8)
+  assert(duo.hero.hp > 0 && duo.partner.hero.hp > 0)
+  console.log('PASS two-hero defeat and ally rebuild')
+}

@@ -1,0 +1,57 @@
+.itemGold{display:inline-flex;align-items:center;gap:4px;margin-inline-start:7px;color:#ffda83;font:800 13px/1.3 Nunito,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none;vertical-align:middle;white-space:nowrap}
+.itemGold>i{display:inline-block;width:10px;height:10px;flex:none;border:1px solid #eaa337;border-radius:50%;background:linear-gradient(140deg,#fff5ae 15%,#ffd254 45%,#c1791e 85%);box-shadow:inset 0 0 0 1px #ffe084,0 1px #764711}
+#panel .gridpack button{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;min-width:0;gap:4px}
+#panel .gridpack .itemGold{margin:0;gap:3px;font-size:12px;line-height:15px}
+#panel .gridpack button .upgradeMark{bottom:19px}
+#panel .gridpack button:has(.classBadge) .upgradeMark{bottom:31px}
+#panel .gridpack button .chip{flex:none}
+#panel .itemSocket small{display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px}
+#panel .itemSocket .itemGold{margin:0 0 0 auto;font-size:12px}
+#panel .storedRow .itemtext>.itemGold{margin:0 7px 0 0}
+#panel .storedRow .itemtext .itemType{display:inline;color:#b8b4cc;font-size:12px;font-weight:700}
+#panel .storedRow .itemtext strong{display:block}
+#panel .stashFilter button[aria-pressed=true]{color:#ffdb8b;border-color:#cd995d;background:#443326}
+#panel .storedRow .itemtext .itemType{border-left:1px solid #57536c;padding-left:7px}
+#panel .storedRow .itemtext>.itemGold{vertical-align:baseline}
+#panel .storedRow .itemtext>.itemGold>i{align-self:center}
+.gift .itemGold{letter-spacing:normal;font-size:13px}
+#panel .itemSort{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:6px 0 10px;line-height:1}
+#panel .itemSort>span{color:#ada8c0;font-size:12px;font-weight:800;margin-right:3px}
+#panel .itemSort button{background:#232338;border:1px solid #514d66;border-radius:6px;padding:5px 10px;color:#e4deee;font:800 13px/1.1 Nunito,sans-serif;min-height:29px}
+#panel .itemSort button:hover{background:#38354d;border-color:#9e92ae}
+#panel .itemSort button[aria-pressed=true]{color:#ffdb8b;border-color:#cd995d;background:#443326}
+#panel .itemSort button.sortClear{padding:3px 6px;font-size:17px;min-width:29px}
+#panel .itemSort button:focus-visible{outline:2px solid #89e7d8;outline-offset:2px}
+@media(max-width:500px){#panel .itemSort{gap:4px}#panel .itemSort button{min-height:32px;padding:5px 7px;font-size:12px}#panel .itemSocket .itemGold{margin-left:0;font-size:11px}}
+
+#panel .fitAdvice{background:#202333;border:1px solid #46445b;border-radius:7px;margin:7px 0;padding:0;color:#e6e3f1;min-width:0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+#panel .fitAdvice summary{cursor:pointer;padding:9px 10px;display:list-item;font-weight:650;color:inherit}
+#panel .fitAdvice summary::marker{color:#ffd37c}
+#panel .fitAdvice summary b{display:inline-block;margin-right:7px;color:#ffda93}
+#panel .fitAdvice summary .better{color:#95e6bc}
+#panel .fitAdvice summary .worse{color:#ffa997}
+#panel .fitAdvice .fitNumbers{display:flex;flex-wrap:wrap;gap:4px 12px;margin:5px 10px;font-weight:800;color:#fff6df}
+#panel .fitAdvice p,#panel .fitAdvice .fitContext{font-size:13px;line-height:1.45;color:#cac8de;margin:0 10px 9px}
+#panel .fitAdvice .fitContext{color:#f4cb84;font-weight:800}
+
+#panel .powerShift{font-size:14px;line-height:1.4;padding:5px 0;overflow-wrap:anywhere}
+#panel .powerShift .better{color:#97e8bf}
+#panel .powerShift .worse{color:#ffb397}
+#panel .wishTools .goldbtn{color:#302139;border-color:#ffdc93}
+#panel.gearPicks .inner{max-width:960px;margin:auto;overflow-wrap:anywhere}
+#panel.gearPicks h3{margin:18px 0 8px;color:#ffe4ad;font-size:17px}
+.pickGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:7px}
+#panel .pickGrid button{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:11px 13px;background:#29263d;border:1px solid #514968;border-radius:10px;min-width:0;text-align:left;line-height:1.4;color:#e0dcec;font-size:14px;cursor:pointer}
+#panel .pickGrid button:hover,#panel .pickGrid [aria-pressed=true]{background:#39304a;border-color:#ebbe75}
+#panel .pickGrid .chip{flex:none;width:40px;height:40px}
+.pickGrid button>span:last-child{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.pickGrid small,.pickGrid b{display:block}
+.pickGrid small{color:#c7bfd7;font-size:12px}
+#panel.gearPicks .compareHeading{flex-wrap:wrap;gap:8px}
+#panel.gearPicks .compareHeading>div{min-width:0}
+#panel .trayRow summary{padding:4px 0;cursor:pointer;line-height:1.45;font-size:15px}
+#panel .trayBar{gap:7px;background:#252136}
+#panel .trayBar small{flex:1 0 100%}
+#panel .trayRow{flex-wrap:nowrap}
+#panel .trayRow>div{flex:1;min-width:0}
+#panel .trayRow .btn{flex:none}

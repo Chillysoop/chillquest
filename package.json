@@ -1,0 +1,28 @@
+{
+  "name": "chillquest",
+  "version": "0.96.0",
+  "private": true,
+  "type": "module",
+  "description": "A Three.js fantasy RPG with autonomous exploration and optional manual combat",
+  "scripts": {
+    "test:gear": "node fit64.mjs && node ranking63.mjs && node paired64.mjs --mastery && node paired64.mjs",
+    "build": "node build.cjs",
+    "bake:vfx": "node bake-vfx.cjs",
+    "test": "node test.mjs && node explore.mjs && node town-test.mjs && node settlements.mjs && node streets.mjs && node roaming.mjs && node continent.mjs && node orders.mjs && node march-smoke.mjs && node rune-test.mjs && node hunt-test.mjs && node choices-test.mjs && node pauses-test.mjs && node factions-test.mjs && node treasure-test.mjs && node participation-test.mjs && node challenge-test.mjs && node gates-test.mjs && node combat-test.mjs && node geography-test.mjs && node living-test.mjs && node initiative-test.mjs && node labyrinth-test.mjs && node portal-test.mjs && node bosses-test.mjs && node loot-test.mjs && node shore-test.mjs && node return-test.mjs && node release-test.mjs && node audio-cast-test.cjs && node combat-audio-test.mjs && node avatar-gear-test.mjs && node hearth-test.mjs && node walk-test.mjs && node skirmish-test.mjs && node opening36-test.mjs && node contact-test.mjs && node tales-test.mjs && node crown-test.mjs && node festival-test.mjs && node voyage-test.mjs && node crossing-test.mjs && node sight-test.mjs && node riverbank-test.mjs && node fronts-test.mjs && node couriers-test.mjs && node continuity-test.mjs && node terrain-test.mjs && node intelligence-test.mjs && node feedback-test.mjs && node motion-test.mjs && node stride-test.mjs && node ascent-test.mjs && node depth63.mjs && node relic65.mjs && node guidance67.mjs && node active68.mjs && node movement69.mjs && node clarity70.mjs && node endgame71.mjs && node postgame72.mjs && node extended73.mjs && node difficulty74.mjs && node hardcore75.mjs && node balance76.mjs && node counter77.mjs && node decisions78.mjs && node arrival79.mjs && node idle80.mjs && node framing81.mjs && node solo86.mjs && node loot86.mjs && node smart87.mjs && node economy88.mjs && node roster85.mjs",
+    "test:browser": "npm run build && node check.cjs opening run && node check.cjs start finale && node check.cjs landscape survey && node check.cjs entry hearthmere && node check.cjs start7 waypoints && node check.cjs start8 openworld && node check.cjs start9 orders && node check.cjs beginhits numbers && node check.cjs launch11 builds && node check.cjs base11 march-browser && node check.cjs start12 equipment-browser && node check.cjs start13 rune-browser && node check.cjs start14 mobility-browser && node check.cjs start15 hunt-browser && node check.cjs start16 regroup-browser && node check.cjs start17 choices-browser && node check.cjs start18 contracts-browser && node check.cjs opening19 pauses-browser && node check.cjs opening20 factions-browser && node check.cjs opening21 treasure-browser && node check.cjs opening22 expansion-browser && node check.cjs opening23 phase-browser && node check.cjs title24 welcome && node check.cjs chill24 chill-browser && node check.cjs opening25 gate-browser && node check.cjs opening86 solo86-browser && node check.cjs start27 combat-browser && node check.cjs opening28 living-browser && node check.cjs opening29 initiative-browser && node check.cjs opening30 labyrinth-browser && node check.cjs opening32 portal-browser && node check.cjs opening33 bosses-browser && node check.cjs opening34 loot-browser && node check.cjs shoreTitle35 shore-browser && node check.cjs combinationsTitle35 combinations-browser && node check.cjs tradeTitle35 trade-browser && node check.cjs returnTitle35 return-browser && node check.cjs title36 release-browser && node check.cjs title37 creator-browser && node check.cjs story38 chapter-art-browser && node check.cjs home35 hearth-browser && node check.cjs smith35 forge035-browser && node check.cjs field35 playtest035-browser && node check.cjs terms36 glossary-browser && node check.cjs journey36 journey36-browser && node check.cjs weight-title weight-browser && node check.cjs final-title gauntlet-browser && node check.cjs guild-title laurels-browser && node check.cjs ascent-title ascent-browser && node check.cjs travel-title stride-browser && node check.cjs diversity-title diversity-browser && node check.cjs motion-title motion-browser && node check.cjs feedback-title feedback-browser && node check.cjs updates-title updates-browser && node check.cjs tales-title tales-browser && node check.cjs voyage-title voyage-browser && node check.cjs voice-title voice-browser && node check.cjs recap-title quest-copy-browser && node check.cjs effects-title combat-audio-browser && node check.cjs value-start value-browser && node check.cjs river-start river-browser && node check.cjs sight-start sight-browser && node check.cjs bank-start bank-browser && node check.cjs festival-start festival-browser && node check.cjs speed-title playback-browser && node check.cjs lead-title title-browser",
+    "test:return": "node shore-test.mjs && node combinations-test.mjs && node trade-test.mjs && node return-test.mjs",
+    "bake:music": "node bake-folia.cjs",
+    "test:solo": "node solo86.mjs && node loot86.mjs && node roster85.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jersey-10": "5.3.1",
+    "@fontsource/nunito-sans": "5.3.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0",
+    "sharp": "0.35.6",
+    "prettier": "3.6.2"
+  }
+}

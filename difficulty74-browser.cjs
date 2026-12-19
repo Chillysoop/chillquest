@@ -1,0 +1,71 @@
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+const url=process.argv[2]||require('url').pathToFileURL('dist/Chillquest.html').href
+;(async()=>{
+ const b=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-unsafe-swiftshader','--mute-audio']})
+ try{
+ const {playable,tiers}=await import('./src/difficulty.js')
+ const {start}=await import('./active68.mjs')
+ const G=await import('./src/game.js')
+ const key='chillquest.campaign.v3',errors=[]
+ const p=await b.newPage({viewport:{width:375,height:812},hasTouch:true})
+ p.on('pageerror',e=>errors.push(e.message))
+ p.setDefaultTimeout(30000)
+ await p.goto(url)
+ const menu=(a,v='')=>p.locator('#opening [data-menu='+a+']'+(v!==''?'[data-value="'+v+'"]':'')).first().click()
+ await menu('new');await menu('chooseClass');await menu('confirmLook')
+ await p.locator('#campaignName').fill('Difficulty test')
+ await p.locator('#worldSeed').fill('74')
+ const active=p.locator('.challengeChoices [aria-pressed=true]')
+ const fits=loc=>loc.evaluate(el=>el.scrollWidth<=el.clientWidth+1)
+ assert.equal(await active.innerText(),'Medium')
+ for(const [i,width] of [320,375,820,1366].entries()){
+   await p.setViewportSize({width,height:width===320?600:812})
+   for(const id of playable){
+     await menu('difficulty',id)
+     for(const mode of ['active','idle','chill']){
+       await menu('mode',mode)
+       assert.equal(await active.innerText(),tiers[id][0])
+       assert(await fits(p.locator('.setupPane')))
+       assert(await fits(p.locator('.challengeChoices')))
+       assert(await p.locator('.challengeChoices button:disabled').isDisabled())
+     }
+   }
+   await menu('difficulty',playable[i%3])
+   await p.screenshot({path:'difficulty74-'+width+'.png'})
+   console.log('PASS',width,'all play styles, tier changes, locked option, no overflow')
+ }
+ await menu('begin')
+ await p.locator('#saveNotice [data-menu=saveOK]').click()
+ const state=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)
+ const initial=await state()
+ assert.equal(initial.campaignName,'Difficulty test')
+ assert.equal(initial.difficulty,3)
+ assert.equal(initial.worldSeed,74)
+ const g=start(441,false,'chill')
+ Object.assign(g,{level:15,userPaused:true,musicLevel:0,sound:false,voiceLevel:0})
+ g.voyage.seen=4;G.recalc(g)
+ await p.addInitScript(([key,g])=>{if(!sessionStorage.checked){localStorage.setItem(key,JSON.stringify(g));sessionStorage.checked='yes'}},[key,g])
+ await p.reload();await menu('resume')
+ const act=(a,id)=>p.locator('button[data-act="'+a+'"]'+(id!=null?'[data-id="'+id+'"]':'')+':visible').first().click()
+ await act('settings');await act('realm')
+ for(const width of [1366,375,320]){
+   await p.setViewportSize({width,height:812})
+   await act('tier',3)
+   assert((await state()).stats.atk>g.stats.atk)
+   assert(await fits(p.locator('.difficultyGrid')))
+   assert.match(await p.locator('.difficultyGrid').innerText(),/Hardcore · Locked/)
+   assert.equal(await p.locator('[data-act=tier][data-id="4"]').count(),0)
+   await p.screenshot({path:'realm74-'+width+'.png'})
+   await act('tier',1)
+   assert.equal((await state()).stats.atk,g.stats.atk)
+ }
+ await p.reload()
+ await menu('slots')
+ assert((await p.locator('#opening').innerText()).includes('Hard'))
+ await menu('resume')
+ assert.equal((await state()).difficulty,1)
+ assert.deepEqual(errors,[])
+ console.log('PASS campaign identity, seed, real stat changes, save and reload')
+ }finally{await b.close()}
+})().catch(e=>{console.error(e.stack.slice(0,700));process.exitCode=1})

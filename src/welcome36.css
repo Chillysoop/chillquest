@@ -1,0 +1,303 @@
+/* The three diamonds track progress from class to appearance to play style. */
+.campaignSteps {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 22px;
+  margin: 0 0 5px;
+  height: 16px;
+}
+.campaignSteps::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: #be945b;
+}
+.campaignSteps i {
+  width: 9px;
+  height: 9px;
+  background: #231a2a;
+  border: 1px solid #bd945f;
+  transform: rotate(45deg);
+}
+.campaignSteps .done { background: #d5a560; }
+.campaignSteps .now {
+  background: #ffdf95;
+  box-shadow: 0 0 0 2px #171423, 0 0 0 3px #eeb565, 0 0 12px #ffab4d;
+}
+#opening .stageBack {
+  padding: 9px 16px;
+  min-width: 82px;
+  gap: 0;
+}
+#opening .stageBack::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+  margin-right: 8px;
+  vertical-align: .09em;
+}
+#opening .startButtons .entryBtn {
+  gap: 16px;
+  padding-inline: 20px;
+}
+#opening .startButtons .ico { margin-left: 0; opacity: 1; }
+#opening .startButtons .classFace {
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px #5e3737;
+  width: 40px;
+  height: 40px;
+}
+#opening .startButtons .entryBtn span { flex: 1; }
+#opening .startButtons small { font-size: 14px; }
+#opening .startButtons .resumeNotes { min-height: 44px; }
+#opening .startButtons .resumeNotes .ico { width: 24px; height: 24px; }
+#opening .saveNote {
+  opacity: .93;
+  margin-top: 19px;
+  font-size: 14px;
+}
+#opening .rosterHint { min-height: 1.5em; }
+#opening .heroPick:hover,
+#opening .heroPick:focus-visible { filter: none; }
+#opening .heroPick:hover .banner,
+#opening .heroPick:focus-visible .banner {
+  background: linear-gradient(90deg, transparent, #613825ef 18%, #3e2729f7 82%, transparent);
+}
+#opening .heroPick:hover .banner::before,
+#opening .heroPick:focus-visible .banner::before {
+  background: #ffe7ad;
+  box-shadow: 0 0 8px #fabb53;
+}
+#opening .rollRow { gap: 10px; }
+#opening .rollRow button {
+  flex: 1;
+  background: #272538;
+  border: 1px solid #494258;
+  color: #e5d9ec;
+  min-height: 36px;
+}
+#opening .lookPane .heroContinue { min-height: 48px; }
+#opening .styleField .cycleLook { gap: 5px; }
+#opening .stageHeading h2 { overflow-wrap: anywhere; }
+
+/* The selected mode explains who is in charge. Detailed controls open on demand. */
+#opening .setupPane .stageHeading h2 {
+  font-size: clamp(35px, 4.25vw, 54px);
+  margin-top: 0;
+}
+#opening .setupPane .stageBack { left: 0; }
+#opening .entryModes { margin: 24px 0 0; }
+#opening .entryModes button { padding: 16px; gap: 12px; }
+#opening .entryModes button[aria-pressed=true]::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 5px);
+  transform: rotate(45deg);
+  background: #ffdc8c;
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 6px #da8d42;
+}
+#opening .entryModes small {
+  font-size: 14px;
+  display: block;
+  line-height: 1.4;
+}
+#opening .setupPane .entryNote {
+  margin: 16px 0 0;
+  font-size: 16px;
+  color: #f3ecdd;
+}
+#opening .entryDetails {
+  margin: 5px 0 0;
+  border: 0;
+  padding: 0;
+}
+#opening .entryDetails .expand { min-height: 36px; }
+#opening .entryDetails .expand::before {
+  content: '';
+  border-left: 7px solid;
+  border-block: 5px solid transparent;
+  margin-left: 2px;
+}
+#opening .entryDetails .expand[aria-expanded=true]::before { transform: rotate(90deg); }
+#opening .preferences {
+  padding: 10px 0 2px;
+  gap: 10px 24px;
+}
+#opening .preferences label { grid-template-columns: 128px minmax(0, 1fr); gap: 10px; }
+#opening .setupPane .startFields {
+  display: grid;
+  grid-template-columns: minmax(0,1.52fr) minmax(0,1fr);
+  gap: 14px;
+  padding-top: 18px;
+  margin-top: 15px;
+  border-top: 1px solid #51465c;
+}
+#opening .setupPane .startFields label { min-width: 0; }
+#opening .setupPane .startFields input { margin-top: 6px; }
+#opening .setupPane input::placeholder { color: #b3abc4; opacity: 1; }
+#opening .setupPane label.hearthStart {
+  flex-wrap: nowrap;
+  line-height: 1.4;
+  gap: 10px;
+  margin: 12px 0 0;
+  min-height: 42px;
+  font-size: 16px;
+}
+#opening .hearthStart input {
+  margin: 0;
+  padding: 0;
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
+}
+#opening .hearthStart small { font-size: 14px; font-weight: 700; }
+#opening .setupPane .entryBottom {
+  padding-top: 20px;
+  margin-top: 16px;
+  gap: 14px;
+  justify-content: flex-end;
+}
+#opening .entryBottom .heroSummary {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+#opening .heroSummary small { font-size: 14px; color: var(--legible); }
+#opening .entryBottom .entryBtn { font-size: 28px; padding: 8px 26px; min-width: 205px; }
+#opening .shelf .entryHead { margin-bottom: 23px; }
+#opening .shelf .restoreTools { padding-top: 10px; }
+#opening .shelf small { font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  #opening .entryWrap.arriving { animation: arrive36 .2s ease-out; }
+  @keyframes arrive36 { from { opacity: .3; } }
+}
+@media (max-width: 820px) {
+  #opening .entryModes button { padding: 12px 8px; }
+  #opening .entryModes .ico { width: 32px; height: 32px; }
+  #opening .preferences { gap: 8px 14px; }
+  #opening .preferences label { grid-template-columns: 110px minmax(0,1fr); }
+}
+@media (max-width: 740px) {
+  #opening .entryModes button { gap: 6px; padding: 12px 2px; }
+  #opening .entryModes small { font-size: 13px; min-height: 1.4em; }
+  #opening .entryBottom .entryBtn { min-width: 0; width: 100%; }
+  #opening .entryBottom .heroSummary { justify-content: center; }
+  #opening .entryBottom .heroSummary div { margin: 0; }
+}
+@media (max-width: 620px) {
+  #opening .stageBack { font-size: 13px; padding: 8px 10px; min-width: 0; }
+  #opening .stageBack::before { width: 6px; height: 6px; margin-right: 6px; }
+  #opening .stageHeading { padding-left: 82px; }
+  #opening .rosterHint { min-height: 2.8em; }
+  #opening .setupPane .stageHeading h2 { font-size: clamp(26px, 7vw, 35px); }
+  #opening .entryModes { margin-top: 19px; }
+  #opening .entryModes small { font-size: 12px; }
+  #opening .setupPane .entryNote { font-size: 15px; margin-top: 12px; }
+  #opening .setupPane .startFields { grid-template-columns: minmax(0,1.16fr) minmax(0,1fr); gap: 8px; }
+  #opening .setupPane .startFields label:first-child { grid-column: auto; }
+  #opening .hearthStart small { margin-left: 0; display: block; }
+  #opening .entryDetails .expand { font-size: 14px; }
+  #opening .entryBottom .heroSummary { display: none; }
+  #opening .setupPane .entryBottom { padding-top: 14px; }
+  #opening .entryPane.shelf small { font-size: 13px; }
+}
+@media (max-width: 389px) {
+  #opening .entryModes small { display: none; }
+  #opening .entryModes .ico { width: 26px; height: 26px; }
+  #opening .entryModes button { padding: 9px 0; }
+  #opening .entryDetails .plain { font-size: 12px; }
+  #opening .preferences label { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  #opening .startButtons .entryBtn { padding-inline: 12px; gap: 11px; }
+}
+@media (min-width: 741px) and (max-height: 879px) {
+  #opening .entryWrap:has(.preferences) { padding-block: 10px; }
+  #opening .setupPane:has(.preferences) { padding-block: 17px; }
+  #opening .setupPane:has(.preferences) .stageHeading h2 { font-size: 39px; }
+  #opening .setupPane:has(.preferences) .campaignSteps { display: none; }
+  #opening .setupPane:has(.preferences) .entryModes { margin-top: 16px; }
+  #opening .setupPane:has(.preferences) .entryModes button { padding-block: 10px; }
+  #opening .setupPane:has(.preferences) .entryNote { margin-top: 10px; }
+  #opening .preferences { row-gap: 6px; }
+  #opening .preferences ~ .startFields,
+  #opening .preferences ~ .entryBottom { margin-top: 10px; padding-top: 10px; }
+}
+@media (max-height: 660px) and (min-width: 621px) {
+  #opening .campaignSteps { display: none; }
+  #opening .entryWrap { padding-block: 12px; }
+  #opening .setupPane { padding-block: 18px; }
+  #opening .entryModes { margin-top: 15px; }
+  #opening .entryModes button { padding-block: 8px; }
+  #opening .setupPane .entryNote { margin-top: 10px; }
+  #opening .setupPane .startFields,
+  #opening .setupPane .entryBottom { margin-top: 6px; padding-top: 10px; }
+  #opening .setupPane label.hearthStart { margin-top: 6px; }
+}
+@media (max-height: 455px) and (min-width: 621px) {
+  #opening .setupPane { padding: 12px 18px 15px; }
+  #opening .entryWrap:has(.setupPane) { padding: 7px 14px; }
+  #opening .setupPane .stageHeading h2 { font-size: 32px; }
+  #opening .setupPane .stageBack { padding-block: 6px; top: 0; }
+  #opening .setupPane .entryModes { margin-top: 11px; }
+  #opening .setupPane .entryModes button { flex-direction: row; font-size: 26px; padding: 7px 10px; }
+  #opening .setupPane .entryModes small { font-size: 12px; margin-top: 0; }
+  #opening .setupPane .entryNote { margin-top: 7px; font-size: 14px; }
+  #opening .setupPane .entryDetails { margin-top: 0; }
+  #opening .setupPane .startFields { padding-top: 10px; margin-top: 0; }
+  #opening .startFields label { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+  #opening .setupPane .startFields input { height: 35px; margin-top: 0; }
+  #opening .setupPane label.hearthStart { min-height: 35px; font-size: 14px; }
+  #opening .entryBottom .heroSummary { display: none; }
+  #opening .setupPane .entryBottom { padding: 0; border: 0; margin: 6px 0 0; }
+  #opening .setupPane .entryBottom .entryBtn { width: 100%; min-height: 39px; font-size: 24px; }
+}
+
+/* The background and the transparent animation frame use the same crop. */
+#opening[data-lead=ranger] { --painting: url('@leadScene-ranger'); }
+#opening[data-lead=arcanist] { --painting: url('@leadScene-arcanist'); }
+#opening[data-lead=vanguard] { --painting: url('@leadScene-vanguard'); }
+#opening[data-lead=reaver] { --painting: url('@leadScene-reaver'); }
+#opening[data-lead] {
+  background: #151426;
+  --focus: 71% 50%;
+}
+#opening[data-lead] > canvas {
+  background: var(--painting) var(--focus)/cover no-repeat;
+  object-position: var(--focus);
+}
+@media (orientation: portrait) and (max-width:620px) {
+  #opening[data-lead] { --focus: 75% 50%; }
+  #opening[data-lead]:has(.startButtons > :nth-child(6)) > canvas { height: 52dvh; }
+  #opening[data-lead] > canvas {
+    height: 59dvh;
+    mask-image: linear-gradient(black 80%, transparent);
+  }
+  #opening[data-lead] .dusk {
+    background: linear-gradient(#100c24a6, transparent 22%, transparent 46%, #151426 59%);
+  }
+  #opening[data-lead] .welcome {
+    padding-block: 3dvh;
+  }
+  #opening[data-lead] .startButtons { gap: 8px; }
+  #opening[data-lead] .startButtons .entryBtn {
+    min-height: 46px;
+    padding-block: 6px;
+    font-size: 25px;
+  }
+  #opening[data-lead] .saveNote {margin-top: 12px;}
+}
+@media (orientation: portrait) and (max-width:620px) and (max-height:740px) {
+  #opening[data-lead]:has(.startButtons > :nth-child(7)) > canvas { height: 43dvh; }
+  #opening[data-lead] .startButtons { gap: 6px; }
+  #opening[data-lead] .startButtons .entryBtn { padding-block: 3px; min-height: 44px; }
+  #opening[data-lead] .saveNote { margin-top: 9px; font-size: 12px; }
+}

@@ -1,0 +1,137 @@
+#opening .startButtons .buildTag {
+  position: static;
+  display: inline;
+  margin: 0 0 0 auto;
+  font-size: 14px;
+}
+#roadmap {
+  color: #fff5dd;
+  font: 700 15px/1.4 Nunito, sans-serif;
+  background: linear-gradient(138deg, #312b42, #1d1b2c 70%);
+  border: 2px solid #bf9259;
+  border-radius: 14px;
+  box-shadow: 0 22px 80px #080717b0;
+  padding: 0;
+  width: min(562px, 94vw);
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  overflow: hidden;
+  --pad: clamp(16px, 4vw, 26px);
+}
+#roadmap[open] { display: flex; flex-direction: column; }
+#roadmap::backdrop { background: #080717a6; }
+#roadmap [hidden] { display: none; }
+.roadBanner {
+  position: relative;
+  flex: none;
+  padding: 21px var(--pad) 17px;
+  background: linear-gradient(90deg, #10101eee, #12112090 40%, #1211200a 76%), var(--moonCourt) center 17%/cover;
+  border-bottom: 1px solid #8e6950;
+  text-shadow: 0 2px 4px #110d1e;
+}
+.roadBanner span {
+  color: #ffda8a;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font: 800 12px Nunito;
+}
+.roadBanner h2 { font: normal 48px/.95 var(--cap); margin: 3px 0 0; }
+#roadmap .roadBanner button {
+  position: absolute; top: 12px; right: 12px; width: 40px;
+  padding: 0; font: 700 26px/1 Nunito; background: #161326da;
+}
+.roadNav { display: flex; flex: none; border-bottom: 1px solid #57455b; background: #1716269c; }
+.roadNav button {
+  flex: 1;
+  text-align: center;
+  font: 800 15px Nunito;
+  background: transparent;
+  color: #d6cfe5;
+  border: 0;
+  border-radius: 0;
+  min-height: 48px;
+  padding: 5px;
+}
+.roadNav button[aria-pressed=true] { color: #ffda89; box-shadow: inset 0 -3px #ffc766; background: #ffc9670c; }
+#roadNews, .roadResults { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+#roadNews { padding: 4px var(--pad) 0; }
+#roadNews article { display: flex; gap: 15px; padding: 15px 0; }
+#roadNews article + article { border-top: 1px solid #ffffff14; }
+#roadNews .ico { flex: none; width: 37px; height: 37px; margin-top: 3px; }
+#roadNews h3 { font: 800 16px/1.25 Nunito; color: #fff1d2; margin: 0; }
+#roadmap p { color: #e2deec; font-size: 15px; margin: 4px 0 0; }
+.changeTag {
+  display: inline-block; padding: 3px 7px;
+  border-radius: 4px; vertical-align: middle;
+  font: 800 11px/1.28 Nunito;
+  text-transform: uppercase;
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
+.changeTag.new { background: #174840; color: #a1f7ce; }
+.changeTag.updated { background: #333968; color: #cadaff; }
+.changeTag.fix { background: #59333c; color: #ffbd9e; }
+#roadNews article h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; }
+#roadList .changeTag { margin-left: 8px; }
+#roadNews aside {
+  padding: 14px 16px;
+  background: #74d9bf0f;
+  border-radius: 6px;
+  border-left: 3px solid #82dfc1;
+}
+#roadNews aside h3 { color: #97ebd5; }
+#roadmap .roadActions { padding: 17px var(--pad) 21px; flex: none; }
+#roadmap .roadActions button { min-height: 44px; width: 100%; }
+#roadmap :focus-visible:not(h2) { outline-offset: -3px; }
+#roadList { display: flex; flex-direction: column; min-height: 0; padding: 16px var(--pad) 0; height: 440px; }
+#roadList input {
+  width: 100%; flex: none; border: 1px solid #786984; border-radius: 6px;
+  background: #141422; color: #fff4e0; font: 700 16px Nunito; padding: 10px 12px;
+  user-select: text;
+}
+#roadList input::placeholder { color: #bdb4cb; }
+#roadList small { display: block; color: #c6bbd6; font-size: 13px; }
+#roadList small[role=status] { margin: 10px 0; }
+.roadResults details { border-top: 1px solid #504659; }
+.roadResults summary {
+  cursor: pointer; list-style: none; display: flex; gap: 13px;
+  padding: 12px 8px 12px 1px; align-items: center;
+  font-weight: 800;
+}
+.roadResults summary::-webkit-details-marker { display: none; }
+.roadResults summary span { color: #e8ba74; font: normal 25px/1 var(--cap); min-width: 24px; }
+.roadResults summary::after { content: '+'; margin-left: auto; color: #ffcf76; font: 800 20px/1 Nunito; }
+.roadResults details[open] summary::after { content: '−'; }
+.roadResults summary:hover, .roadResults details[open] summary { color: #ffda89; }
+#roadList p { padding: 0 10px 12px 0; margin: 0; }
+#roadList strong { color: #f9d99b; }
+@media (max-width: 520px), (max-height: 725px) {
+  .roadBanner { padding-block: 13px; }
+  .roadBanner h2 { font-size: 39px; }
+  #roadNews article { gap: 10px; padding: 12px 0; }
+  #roadNews .ico { width: 30px; height: 30px; }
+  #roadmap p { font-size: 14px; }
+  #roadNews aside { padding: 11px 12px; }
+  #roadmap .roadActions { padding-block: 12px 16px; }
+}
+@media (max-height: 500px) {
+  .roadBanner { padding-block: 9px; display: flex; align-items: center; gap: 14px; }
+  .roadBanner h2 { font-size: 30px; margin: 0; order: -1; }
+  .roadBanner button.entryBtn { top: 4px; right: 6px; }
+  .roadNav button { min-height: 40px; }
+  #roadmap .roadActions { display: none; }
+  #roadNews, #roadList { padding-bottom: 14px; }
+  #roadList { padding-top: 8px; }
+  #roadList small[role=status] { margin: 4px 0; }
+}
+
+#roadNews .lastRelease{margin:12px 0;padding:12px 0;border-bottom:1px solid #ffffff28}
+.lastRelease summary{cursor:pointer;color:#ffe1a6}
+#roadNews .lastRelease h3{margin:14px 0 4px}
+#roadNews article>div{min-width:0}
+#roadNews article h3{overflow-wrap:anywhere}
+#roadNews .changeTag{vertical-align:middle;white-space:nowrap}
+#roadNews article p{line-height:1.48}
+@media(max-width:470px){#roadNews article>.ico{display:none}#roadNews article{grid-template-columns:1fr;gap:0}#roadNews h3 .changeTag{display:table;margin:6px 0}}
+
+#roadNews .future{margin-top:12px}#roadNews .future summary{cursor:pointer;color:#ffe2ae;font-weight:800;padding:6px 0}#roadNews .future h3{margin-top:10px}

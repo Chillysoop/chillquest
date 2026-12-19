@@ -1,0 +1,63 @@
+const assert = require('node:assert/strict')
+module.exports = async (p, snap) => {
+  let seed = 352745
+  Math.random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296
+  const G = await import('./src/game.js')
+  const g = G.fresh()
+  g.policy = 2
+  G.setIdle(g, true)
+  await p.addInitScript(() => {
+    if (sessionStorage.fixture) {
+      localStorage.setItem('chillquest.campaign.v3', sessionStorage.fixture)
+      delete sessionStorage.fixture
+    }
+  })
+  const set = async (name, test) => {
+    for (let i = 0; i < 38000 && !test(); i++) G.step(g, 0.025)
+    assert(test(), name)
+    await p.evaluate((g) => (sessionStorage.fixture = JSON.stringify(g)), g)
+    await p.reload()
+    await snap(name)
+    console.log(name, g.seconds.toFixed(2))
+  }
+  await set('buried', () => g.site === 'find')
+  const button = (act) => p.locator('button:not([inert] *)[data-act="' + act + '"]:visible').first()
+  const state = () => p.evaluate(() => JSON.parse(localStorage.getItem('chillquest.campaign.v3')))
+  await set('outer', () => g.phase === 'door')
+  await button('pass').click()
+  assert((await state()).explore.skipped.includes('cave'))
+  await set('entrance', () => g.phase === 'door')
+  await button('enter').click()
+  assert.equal((await state()).deep.kind, 'cave')
+  await p.reload()
+  await button('home').click()
+  assert.match(await p.locator('#panel').innerText(), /Glowroot Grotto/)
+  await snap('cavechart')
+  await button('dismiss').click()
+  await set('cavern', () => g.deep?.kind === 'cave' && g.hero.x > 55 && Math.abs(g.hero.z - 90) > 5)
+  await set('relic', () => g.site === 'portal')
+  await set('ford', () => !g.deep && !g.outing && !g.town && g.hero.x > 75)
+  await set('gate', () => g.phase === 'door')
+  await set('inside', () => g.deep?.kind === 'dungeon' && g.hero.x > 46)
+  await set('keeper', () => g.enemies.some((e) => e.elite && e.below))
+  await set('coffer', () => g.site === 'portal')
+  await set('back', () => !g.deep)
+  await p.locator('[data-act=home]').click()
+  await snap('overland')
+  assert.match(await p.locator('#panel').innerText(), /Thornwatch Crypt/)
+  const canvas = p.locator('#atlasView')
+  const box = await canvas.boundingBox()
+  await canvas.click({ position: { x: box.width * 0.43, y: box.height * 0.68 } })
+  assert((await state()).explore.pin)
+  await button('unpin').click()
+  assert.equal((await state()).explore.pin, null)
+  await p.locator('[data-act=policy][data-id="2"]').click()
+  assert.equal((await state()).policy, 2)
+  await p.locator('[data-act=mapZoom][data-id="3"]').click()
+  await snap('regions')
+  await p.locator('[data-act=mapZoom][data-id="2"]').click()
+  await p.setViewportSize({ width: 390, height: 844 })
+  await snap('map-mobile')
+  assert(await p.locator('#panel .inner').evaluate((el) => el.scrollWidth <= el.clientWidth + 2))
+  console.log('PASS cave, crypt, mobile cartography, marker, exploration policy and interior reload')
+}

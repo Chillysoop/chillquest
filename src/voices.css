@@ -1,0 +1,5 @@
+button.hear,#status button.hear,#status .roadcard button.hear{display:inline-grid;place-items:center;padding:0;vertical-align:middle;margin:0 0 0 .44em;width:27px;height:27px;min-width:27px;min-height:27px;border-radius:50%;border:1px solid #85d4d577;color:#a8e6df;background:#122531;cursor:pointer;pointer-events:auto;line-height:1}
+button.hear svg{width:17px;height:17px}
+button.hear:hover,button.hear:focus-visible{background:#234659;border-color:#efcb8c;color:#ffdfaa}
+.skill .ico:not(.runeMini),.motionTile .ico,.skillFocus>.ico,.motionChoices .ico,.ruleLine>.ico{border-radius:16%;filter:none}
+
